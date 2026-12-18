@@ -1,6 +1,7 @@
 /* Editorial media only. Listing photos continue through the signed media path. */
 (() => {
   'use strict';
+  if (window.CampusMedia) return;
   const base = 'assets/cinematic/';
   const generated = {
     origin: 'Original AI-generated interior study for CampusStay R1',
@@ -28,9 +29,9 @@
     'gallery-01': { ...pending },
     'object-01': { ...pending },
     opening: {
-      ...pending, poster: 'study',
-      desktop: { webm: null, mp4: null },
-      mobile: { webm: null, mp4: null }
+      ...pending, poster: 'study', loop: true,
+      desktop: { webm: null, mp4: null, fit: 'cover', position: '63% 50%' },
+      mobile: { webm: null, mp4: null, fit: 'cover', position: '60% 50%' }
     }
   };
   const compact = matchMedia('(max-width: 48rem) and (orientation: portrait)');
@@ -53,26 +54,31 @@
     image.width = variant.width;
     image.height = variant.height;
     image.style.objectPosition = variant.position;
+    image.style.objectFit = variant.fit || 'cover';
     image.loading = entry.priority === 'high' ? 'eager' : 'lazy';
     image.fetchPriority = entry.priority;
     image.decoding = 'async';
     image.src = base + variant.file;
   }
 
-  // A future stage can ask for a source list. R1 never mounts or plays a film.
+  // Resolve one crop at a time. Never request an unassigned asset.
   function film(id) {
     const entry = assets[id];
     const variant = compact.matches ? entry.mobile : entry.desktop;
     const sources = ['webm', 'mp4'].filter(type => variant?.[type]).map(type => ({
       src: base + variant[type], type: 'video/' + type
     }));
-    return { poster: entry.poster, sources, width: variant?.width, height: variant?.height,
+    return { poster: entry.poster, loop: entry.loop, fit: variant?.fit, sources, width: variant?.width, height: variant?.height,
       position: variant?.position };
   }
 
-  // Keep the independent picture visible underneath. No playback policy here.
-  function prepareVideo(video, id) {
-    const info = film(id);
+  // The poster stays mounted independently, including while the player is buffering.
+  function prepareVideo(video, id, info = film(id)) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = !!info.loop;
+    video.style.objectFit = info.fit || 'cover';
     video.preload = 'none';
     video.hidden = true;
     const show = () => { video.hidden = false; };
@@ -100,11 +106,143 @@
     };
   }
 
+// One player per active motion session. The user pause survives tab and crop changes.
+  function mount(hero, signal) {
+    const host = hero.querySelector('[data-film]');
+    const button = hero.querySelector('.film-toggle');
+    const frame = hero.querySelector('.hero-aperture');
+    const connection = navigator.connection;
+    const id = host.dataset.film;
+    let dispose, onscreen = hero.getBoundingClientRect().bottom > 0;
+    let sync = () => {};
+
+    function choose() {
+      dispose?.();
+      if (signal.aborted || document.body.dataset.intro) return;
+      const info = film(id);
+      if (!info.sources.length || connection?.saveData ||
+          ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
+      const video = document.createElement('video');
+      const life = new AbortController();
+      const listen = { signal: life.signal };
+      let frameId, attempt = 0, stalled, playing = false;
+      const paused = () => button.dataset.userPaused === 'true';
+      const active = () => onscreen && !document.hidden && !life.signal.aborted;
+      const label = () => {
+        const text = paused() ? 'Play video' : 'Pause video';
+        button.classList.toggle('paused', paused());
+        button.querySelector('span').textContent = text;
+        button.setAttribute('aria-label', text);
+      };
+      const reveal = () => {
+        if (!active() || paused() || !playing || video.readyState < 2) return;
+        clearTimeout(stalled);
+        frame.classList.add('has-film');
+        video.classList.add('is-playing');
+        button.hidden = false;
+        label();
+      };
+      const showPoster = () => {
+        playing = false;
+        clearTimeout(stalled);
+        if (frameId != null) video.cancelVideoFrameCallback(frameId);
+        video.classList.remove('is-playing');
+        frame.classList.remove('has-film');
+      };
+      const release = prepareVideo(video, id, info);
+      host.append(video);
+      dispose = () => {
+        life.abort();
+        showPoster();
+        video.pause();
+        release();
+        video.remove();
+        button.hidden = true;
+        sync = () => {};
+        dispose = null;
+      };
+      // A blocked autoplay can be retried by gesture. Media failures stay on the poster.
+      const blocked = () => {
+        showPoster();
+        button.dataset.userPaused = 'true';
+        button.hidden = false;
+        label();
+      };
+      sync = () => {
+        const token = ++attempt;
+        if (!active() || paused()) {
+          clearTimeout(stalled);
+          video.pause();
+          return;
+        }
+        clearTimeout(stalled);
+        stalled = setTimeout(() => dispose?.(), 12000);
+        video.play().catch(error => {
+          if (life.signal.aborted || token !== attempt) return;
+          if (error.name === 'NotAllowedError') blocked();
+          else dispose?.();
+        });
+      };
+      video.addEventListener('playing', () => {
+        playing = true;
+        if (video.requestVideoFrameCallback) frameId = video.requestVideoFrameCallback(reveal);
+        else reveal();
+      }, listen);
+      // With <source> children, exhausted candidates need not reject play().
+      // Individual errors do not bubble. Let the browser try the next format.
+      const remaining = new Set(video.children);
+      for (const source of remaining) {
+        source.addEventListener('error', () => {
+          remaining.delete(source);
+          if (!remaining.size) dispose?.();
+        }, listen);
+      }
+      video.addEventListener('error', () => dispose?.(), listen);
+      video.addEventListener('waiting', () => {
+        showPoster();
+        if (active() && !paused()) stalled = setTimeout(() => dispose?.(), 12000);
+      }, listen);
+      video.addEventListener('ended', blocked, listen);
+      button.addEventListener('click', () => {
+        button.dataset.userPaused = String(!paused());
+        label();
+        sync();
+      }, listen);
+      if (paused()) {
+        button.hidden = false;
+        label();
+      }
+      sync();
+    }
+
+    document.body.addEventListener('cs:hero-ready', choose, { once: true, signal });
+    compact.addEventListener('change', choose, { signal });
+    connection?.addEventListener('change', choose, { signal });
+    document.addEventListener('visibilitychange', () => sync(), { signal });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (onscreen === entry.isIntersecting) return;
+      onscreen = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(hero);
+    signal.addEventListener('abort', () => {
+      observer.disconnect();
+      dispose?.();
+    }, { once: true });
+    choose();
+  }
+
   function render() {
-    document.querySelectorAll('[data-media] img').forEach(img => bindImage(img, img.parentElement.dataset.media));
+    const host = document.querySelector('[data-film]');
+    if (host) bindImage(host.querySelector('img'), film(host.dataset.film).poster);
     document.querySelectorAll('[data-category-image]').forEach(img => bindImage(img, img.closest('[data-category]').dataset.category));
   }
-  window.CampusMedia = { bindImage, film, prepareVideo };
+  window.CampusMedia = { bindImage, film, prepareVideo, mount };
   render();
   compact.addEventListener('change', render);
+  window.addEventListener('pagehide', () => compact.removeEventListener('change', render));
+  window.addEventListener('pageshow', event => {
+    compact.addEventListener('change', render);
+    if (event.persisted) render();
+  });
 })();

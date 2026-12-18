@@ -2,13 +2,13 @@
 
 Source is Phase R0 section 6, including the recording and live reference observations. Ranges are approximate recording offsets in seconds. They describe the observed path through the page. Future timing must respond to the viewer. Use original CampusStay stories and approved media throughout.
 
-| ID | Reference event | Observed seconds | Future dependency | Status |
+| ID | Reference event | Observed seconds | CampusStay implementation or dependency | Status |
 |---|---|---|---|---|
-| 01 | Dark opening | 0.00–0.80 | Immediate content and skip path | Pending |
-| 02 | Centered brand reveal | 0.80–1.60, hold through 2.00 | Independent wordmark and font metrics | Pending |
-| 03 | Horizontal separation | 2.00–3.20 | Measured text bounds with small-screen alternative | Pending |
-| 04 | Rounded video reveal | 3.60–4.80 | Poster and first decoded frame | Pending |
-| 05 | Full-screen film | 4.60–11.40, exit by 12.60 | Approved responsive media, controls and static state | Pending |
+| 01 | Dark opening | 0.00–0.80 | First-paint field and immediate skip | Complete |
+| 02 | Centered brand reveal | 0.80–1.60, hold through 2.00 | Measured sunrise symbol and intact Instrument Serif name | Complete |
+| 03 | Horizontal separation | 2.00–3.20 | Original stacked-to-navbar movement replaces the reference split | Complete |
+| 04 | Rounded video reveal | 3.60–4.80 | Arched mask on poster with independent media scale | Complete |
+| 05 | Full-screen film | 4.60–11.40, exit by 12.60 | Full-viewport hero, navigation, playback controls and reversible exit. Final film unavailable | MOTION COMPLETE / FINAL MEDIA PENDING |
 | 06 | First illuminated statement | 11.40–14.40 | Readable original text and line layout | Pending |
 | 07 | First photographic expansion | 13.80–17.80 | Image rights, crop and native flow | Pending |
 | 08 | Editorial gallery heading | 16.80–20.50 | Editorial voice and hierarchy | Pending |

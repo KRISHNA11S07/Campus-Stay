@@ -12,6 +12,7 @@
 
   function stop() {
     session?.abort();
+    window.CampusOpening?.finish();
     session = null;
     root.dataset.motion = 'native';
   }
@@ -23,12 +24,16 @@
     const restart = () => { stop(); start(); };
     for (const query of [reduced, coarse]) query.addEventListener('change', restart, { signal });
     if (reduced.matches) {
+      window.CampusOpening?.finish();
       root.dataset.motion = 'reduced';
       return;
     }
 
     const { gsap, ScrollTrigger, Lenis } = window;
-    if (!gsap?.ticker || !ScrollTrigger) return;
+    if (!gsap?.ticker || !gsap.context || !ScrollTrigger?.create) {
+      window.CampusOpening?.finish();
+      return;
+    }
     let scroll, context, observer, timer;
     const tick = seconds => scroll.raf(seconds * 1000);
     const refresh = () => {
@@ -52,8 +57,24 @@
         gsap.registerPlugin(ScrollTrigger);
         registered = true;
       }
-      // All future scene factories belong inside this scoped context.
-      context = gsap.context(() => {}, root);
+      const hero = root.querySelector('.cinema-hero');
+      context = gsap.context(() => {
+        // Separate shells keep scroll independent from the timed entrance.
+        const frame = gsap.quickSetter(hero.querySelector('.hero-parallax'), 'yPercent');
+        const copy = gsap.quickSetter(hero.querySelector('.hero-copy'), 'yPercent');
+        const update = ({ progress }) => {
+          frame(12 * progress);
+          copy(-6 * progress);
+        };
+        ScrollTrigger.create({ id: 'hero-exit', trigger: hero, start: 'top top',
+          end: 'bottom top', onUpdate: update, onRefresh: update });
+        return () => {
+          frame(0);
+          copy(0);
+        };
+      }, root);
+      window.CampusOpening?.play(gsap, signal);
+      window.CampusMedia?.mount(hero, signal);
       if (!coarse.matches && Lenis && !CS.lenis) {
         scroll = new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false, autoRaf: false });
         scroll.on('scroll', ScrollTrigger.update);

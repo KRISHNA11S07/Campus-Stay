@@ -1,6 +1,6 @@
 # Media ownership and replacement
 
-The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes only image binding, film metadata and optional video preparation. Homepage DOM uses `data-media` or existing `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
+The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film` or existing `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
 
 ## Active assets
 
@@ -22,8 +22,16 @@ The decorative hero has empty alt text. Category descriptions identify the work 
 1. Check permission, credit, releases, privacy, intended use, crop and dimensions. Retain a source record with each entry. Keep masters outside the served tree.
 2. Export files under the relevant subfolder. Use `hero/`, `gallery/`, `editorial/` or `objects/` when actual files are available. Empty slots carry pending rights and make no requests.
 3. Keep the ID. Supply `credit.origin`, `credit.rights`, `alt`, `priority` and a desktop variant. Each image variant stores `file`, `width`, `height` and `position` with a percentage focal point. Add a mobile variant for an art-directed crop. The compact media query updates the binding on viewport changes. Check text contrast over each new crop.
-4. For a future film, set `opening.poster` to an image ID and assign independent desktop and mobile `webm` and `mp4` paths, dimensions and position. WebM is first. `CampusMedia.film('opening')` resolves the current list. Leave unapproved sources null. `prepareVideo(video, id)` prepares a dedicated empty element with no preload, keeps it hidden until decoded data arrives, and returns teardown. Keep the poster mounted underneath. Recreate the binding when changing breakpoints. No video element, playback or expansion is active in R1.
+4. Keep the `opening` ID. Its `poster` points to `study`. For each breakpoint provide `webm` and `mp4` relative paths, numeric `width` and `height`, `fit` and a percentage `position`. Set `loop` on the entry. Add the creator, source, rights scope and release record to `credit`. Keep every unavailable candidate null. Check the poster crop against the first decoded frame. No GSAP edits are required.
 5. Test offline, missing files, slow loading, variant changes, reduced motion and keyboard order. Never put access credentials or signed URLs in this catalogue.
+
+## R2 film delivery · PENDING
+
+No CampusStay-specific moving footage was supplied or generated. The preview retains the R1 original development illustrations. No frame from the reference, listing photo or signed object was used as a film. The local recordings document the browser animation. Synthetic white-frame decoder samples with a small tan square exist only in the external test directory.
+
+The hero selects `data-film="opening"`. `film(id)` resolves only the current profile. After the one-shot entrance or skip, `mount` creates a muted inline player only when a source is assigned. No requests are made for empty slots, reduced motion, a data-saving connection or 2G. The independent poster remains beneath the player. Playback controls appear on successful playback or when a manual gesture can retry autoplay. A decoded frame callback starts the 600 ms opacity handoff. Older browsers use the playing event and current data readiness. Waiting restores the poster. The player releases exhausted sources, decoder failures or a sustained 12 s stall. Hidden tabs and offscreen stages pause. Manual pause persists when the viewport changes. Switching profiles disposes the previous sources before loading replacements. A missing poster falls back to the olive field and real controls.
+
+Suggested shot list for production starts with a backpack arriving near campus, tracks through a modest room doorway to daylight on a desk, then cuts to a shared study area and evening lamp. Secure permission for subjects and interiors. Encode two matched silent crops and confirm actual text contrast through every shot. Only publish after media and release review.
 
 ## Font records
 

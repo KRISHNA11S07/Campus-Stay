@@ -21,23 +21,37 @@
     <link rel="stylesheet" href="css/cinematic/tokens.css" />
     <link rel="stylesheet" href="css/cinematic/layout.css" />
     <link rel="stylesheet" href="css/cinematic/components.css" />
+    <link rel="stylesheet" href="css/cinematic/opening.css" />
     <link rel="icon" href="data:," />
     <script src="js/cinematic/media.js" defer></script>
   </head>
   <body class="home-page" data-experience="cinematic">
     <a href="#college-input" class="skip">Skip to search</a>
+    <button type="button" class="intro-skip">
+      Skip intro
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 12h15m-6-6 6 6-6 6m9-13v14" />
+      </svg>
+    </button>
+    <script src="js/cinematic/opening.js"></script>
     <div class="toast" role="status" aria-live="polite"></div>
     <main>
       <header class="cinema-hero stage">
-        <picture class="bleed" data-media="study" aria-hidden="true"><img alt="" /></picture>
+        <div class="hero-aperture" aria-hidden="true">
+          <div class="hero-parallax">
+            <div class="hero-media" data-film="opening">
+              <picture class="bleed"><img alt="" /></picture>
+            </div>
+          </div>
+        </div>
         <nav class="navbar container" id="main-nav" aria-label="Main navigation">
-          <a href="index.html" class="logo"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 40V20a17 17 0 0 1 34 0v20H3ZM3 32l10-6 24 11M19 29l9-5 9 4M13 26a7 7 0 1 1 13-1M20 8v4m-9 0 2 3m14 0 2-3M7 21h3m20 0h3"/></svg><span>Campus<em>Stay</em></span></a>
+          <a href="index.html" class="logo"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 40V20a17 17 0 0 1 34 0v20H3Z" /><path d="M3 32l10-6 24 11M19 29l9-5 9 4M13 26a7 7 0 1 1 13-1M20 8v4m-9 0 2 3m14 0 2-3M7 21h3m20 0h3"/></svg><span>Campus<em>Stay</em></span></a>
           <div class="nav-links">
             <a href="index.html#explore">Explore</a>
-        <a href="index.html#featured">Showcase</a>
-        <a href="index.html#how">How it works</a>
-        <a href="listings.html?view=wishlist">Wishlist</a>
-        <a href="auth.html?next=matches.html">Dashboard</a>
+            <a href="index.html#featured">Showcase</a>
+            <a href="index.html#how">How it works</a>
+            <a href="listings.html?view=wishlist">Wishlist</a>
+            <a href="auth.html?next=matches.html">Dashboard</a>
           </div>
           <div class="nav-actions">
             <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
@@ -50,10 +64,10 @@
           </div>
           <div class="mobile-menu" id="mobile-links" data-lenis-prevent>
             <a href="index.html#explore">Explore</a>
-        <a href="index.html#featured">Showcase</a>
-        <a href="index.html#how">How it works</a>
-        <a href="listings.html?view=wishlist">Wishlist</a>
-        <a href="auth.html?next=matches.html">Dashboard</a>
+            <a href="index.html#featured">Showcase</a>
+            <a href="index.html#how">How it works</a>
+            <a href="listings.html?view=wishlist">Wishlist</a>
+            <a href="auth.html?next=matches.html">Dashboard</a>
             <a href="auth.html" data-auth-cta>Sign in</a>
           </div>
         </nav>
@@ -74,6 +88,13 @@
 
         <div class="container hero-actions" data-cs-hero-actions>
           <a href="#explore" class="scroll-cue"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg> Explore stays</a>
+          <button type="button" class="film-toggle" hidden>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path class="pause-bars" d="M5 3h3v14H5zm7 0h3v14h-3z"/>
+              <path class="play-triangle" d="M5 3l12 7-12 7z"/>
+            </svg>
+            <span>Pause video</span>
+          </button>
           <a href="owner-landing.html" class="hero-owner-btn">List your property <svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
       </header>

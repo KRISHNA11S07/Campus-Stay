@@ -1,4 +1,4 @@
-# CampusStay · R1 design system
+# CampusStay · R2.1 design system
 
 The homepage starts with a quiet study by a window. The dark left wall holds a single high-contrast heading, a location-aware form and a line of supporting copy. The bright right side carries the image. Portrait crops lift the view of the window above the copy. A custom line drawing of a sun inside an arch sits with the wordmark. The four existing category links continue on warm paper. They stay separate from live inventory.
 
@@ -8,7 +8,14 @@ Only `index.html` loads this stack. Scope is `.home-page[data-experience="cinema
 
 1. `css/cinematic/tokens.css` owns faces, palette, type sizes, spacing, transitions and layers. The stored theme changes the reading surfaces. The hero, steps and existing footer keep their dark treatment.
 2. `layout.css` owns box sizing, native controls, keyboard rings, headings, safe containers and stage geometry. A `.stage` is isolated, with a 100vh fallback and a 100svh minimum. It can grow with text. `.bleed` fills its containing block. `.editorial-grid` uses 7 and 5 fractions, then stacks. `.pin-stage`, `.overlay` and `.object` reserve future geometry only. A stage should use sticky positioning or a JS pin, never both.
-3. `components.css` owns navigation, photo scrims, form, explorer, existing sections, dynamic listing and account HTML, status and consent controls. Breakpoints are adjacent to their owners. Native CSS nesting requires a current browser.
+3. `components.css` owns navigation, form, explorer, existing sections, dynamic listing and account HTML, status and consent controls. Breakpoints are adjacent to their owners. Native CSS nesting requires a current browser.
+4. `opening.css` owns only the first-visit state, media layers and scrims, skip and playback controls. The mark shares the final navbar link and existing Instrument Serif faces. The arch comes from the CampusStay symbol. Its top corners mirror the sunrise arc. The lower corners remain square as the frame widens.
+
+### Opening and hero
+
+The opening uses ink for the field, paper for Campus and apricot for the italic Stay. The accent settles to paper in the navbar. Wide screens use a right-hand aperture over the window and more space to the left for the text. Portrait screens hold the brand higher, open the arch on the centre line below it, then bring the hero content up from a shorter distance. Compact media through 48rem in portrait uses its own crop. The desktop crop remains available for wider tablets.
+
+The background sits below live controls. The aperture clips only its own contents. One nested shell takes vertical scroll displacement, another scales the picture inside the opening. A separate overlay darkens bright video behind reading areas. At small landscape widths the poster needs more shade where the description crosses the desk. The skip control observes horizontal and bottom safe insets. Search, auth, category, owner and listing hooks keep their existing data paths.
 
 The previous order was styles → premium → ultra → apple-polish → luxe → liquid-glass → experience. Repeated selectors for the nav, glass positioning, loader, heading, transitions and reveals crossed these layers. The homepage opts out as a unit. All seven files and every other HTML consumer remain unchanged. The shared JS still supplies real role-dependent links, menu contents and data. There is no page-wide overflow clipping or importance override.
 
@@ -35,5 +42,7 @@ The comparison used both regular and italic faces with the same two statements, 
 Local Latin WOFF2 subsets use swap. Only regular display is preloaded. Times New Roman with metric adjustments, Georgia and generic serif cover loading or missing files. Arial and generic sans cover UI. Image dimensions, the stage minimum and form geometry reserve space while assets load. Additional scripts need appropriate supported fonts and language review. Font failures were injected separately.
 
 ## Responsive review
+
+Above 74rem, the search form uses a 41vw maximum capped at 45rem, with 0.5rem top, bottom and right padding and a 1rem submit label. At 1440 px the form is 590 px wide beneath a 608 px headline line. The desktop Skip intro uses a 1rem label and a quiet border on an ink wash. Its 44 px minimum height, arrow and location stay fixed. Keyboard focus adds an underline and separates the warm outline from the solid ink background by 5 px.
 
 Desktop uses a full navigation row. At 74rem the menu becomes an absolute disclosure anchored to a bounded navbar, outside its flex sizing. At 48rem the copy settles into the lower portion of the poster and the grid stacks. At 37rem the search controls tighten and category links become a column. Safe-area insets and a dvh menu cap accommodate mobile browser controls. Test short landscape, long names, large text, missing images and real touch before release.

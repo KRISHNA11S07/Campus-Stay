@@ -40,7 +40,7 @@
   .sun, [data-theme="dark"] & .moon { display: none; }
   [data-theme="dark"] & .sun { display: block; }
 
-  /* The photo and two contrast scrims stay behind every interactive layer. */
+  /* Hero layout. The cinematic mask and contrast layer live in opening.css. */
   .cinema-hero {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -48,15 +48,7 @@
     color: var(--paper);
     padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
   }
-  .cinema-hero::before {
-    content: "";
-    position: absolute;
-    z-index: var(--z-scrim);
-    inset: 0;
-    background:
-      linear-gradient(180deg, var(--shade), var(--veil) 15%, var(--clear) 25%, var(--clear) 70%, var(--shade)),
-      linear-gradient(90deg, var(--shade), var(--reading-shade) 44%, var(--clear) 70%);
-  }
+
   .navbar, .hero-actions, .nav-links, .nav-actions, .logo, .user-dropdown-header {
     display: flex;
     align-items: center;
@@ -70,7 +62,7 @@
   .navbar {
     position: relative;
     z-index: var(--z-nav);
-    border-bottom: 1px solid var(--light-line);
+    border-bottom: 1px solid var(--nav-rule, var(--light-line));
   }
   .logo {
     gap: .25em;
@@ -160,6 +152,10 @@
     border: none;
   }
   #hero-search-btn:hover { background: var(--rust); }
+  @media (width > 74rem) {
+    #hero-search { max-width: min(41vw, 45rem); padding-block: .5rem; padding-right: .5rem; }
+    #hero-search-btn { font-size: 1rem; }
+  }
   .hero-actions { border-top: 1px solid var(--light-line); }
   .scroll-cue svg { width: 2.8em; padding: .68em; border: 1px solid var(--light-line); border-radius: var(--round); }
 
@@ -289,11 +285,7 @@
       --headline: clamp(3.15rem, 15.55vw, 7rem);
       --mark: clamp(1.7rem, 5vw, 2.25rem);
     }
-    .cinema-hero::before {
-      background:
-        linear-gradient(180deg, var(--shade), var(--veil) 20%, var(--reading-shade) 47%, var(--shade) 73%, var(--shade)),
-        linear-gradient(90deg, var(--shade), var(--clear) 95%);
-    }
+
     .hero-copy { align-self: end; padding-bottom: clamp(2.5rem, 9svh, 7rem); }
     .lead { max-width: 34ch; text-wrap: balance; }
     .nav-actions, .navbar { gap: 0; }
