@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="css/cinematic/layout.css" />
     <link rel="stylesheet" href="css/cinematic/components.css" />
     <link rel="stylesheet" href="css/cinematic/opening.css" />
+    <link rel="stylesheet" href="css/cinematic/editorial.css" />
     <link rel="icon" href="data:," />
     <script src="js/cinematic/media.js" defer></script>
   </head>
@@ -100,61 +101,65 @@
       </header>
       <div id="privacy-choices"></div>
 
-
-    <!-- ============ ACCOMMODATION EXPLORER ============ -->
-    <section id="explore" class="stay-explorer" aria-labelledby="stay-explorer-title">
-      <div class="container explorer-intro">
-        <div class="explorer-intro__content editorial-grid">
-          <div><span class="kicker">Choose your stay</span>
-          <h2 id="stay-explorer-title">A space of <em>your own.</em></h2></div>
-          <p class="explorer-intro__desc">Choose a stay type to browse listings.<span class="touch-hint"> Tap once to preview, then again to open.</span> <small>Interiors shown here and above are illustrations.</small></p>
-        </div>
+      <div class="stay-story">
+        <p class="container stay-statement">
+          <span>Every</span> <span>new</span> <span>beginning</span><br />
+          <span class="turn">deserves</span> <span>a</span> <span>place</span><br />
+          <span class="finish">to</span> <span>call</span> <span>home.</span>
+        </p>
+        <figure class="stay-scene">
+          <img data-editorial-image="editorial-01" alt="" />
+        </figure>
       </div>
-      <div class="container explorer-viewport">
-        <div class="explorer-track">
+
+      <section id="explore" class="stay-explorer" aria-labelledby="stay-explorer-title">
+        <div class="container explorer-intro">
+          <h2 id="stay-explorer-title">Find your<br /><em>kind of home.</em></h2>
+          <div class="explorer-guide">
+            <p class="kicker">Four ways to stay</p>
+            <p>Choose a stay type to see listings near campus.<span class="touch-hint"> Tap once to preview, then again to open.</span></p>
+            <small>Interiors shown here and above are illustrations.</small>
+          </div>
+        </div>
+        <div class="container explorer-track">
           <a class="explorer-panel" href="listings.html?type=room" data-category="room">
-            <span class="explorer-number">01</span>
-            <span class="explorer-type">Rooms</span>
-            <div class="explorer-content">
-              <b>Independent rooms</b>
-              <small>Privacy, flexibility and your own rhythm.</small>
-              <em>Browse listings <i aria-hidden="true">→</i></em>
-            </div>
-            <div class="explorer-art"><img data-category-image alt="" /></div>
+            <span class="explorer-label">
+              <span class="explorer-number" aria-hidden="true">01</span>
+              <span class="explorer-type">Rooms</span>
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 28 28 4M5 4h23v23"/></svg>
+            </span>
+            <span class="explorer-art"><img data-category-image alt="" /></span>
+            <span class="explorer-content">A quiet space of your own. <small>Browse listings →</small></span>
           </a>
           <a class="explorer-panel" href="listings.html?type=pg" data-category="pg">
-            <span class="explorer-number">02</span>
-            <span class="explorer-type">PGs</span>
-            <div class="explorer-content">
-              <b>Student PGs</b>
-              <small>Meals, housekeeping and a ready-made routine.</small>
-              <em>Browse listings <i aria-hidden="true">→</i></em>
-            </div>
-            <div class="explorer-art"><img data-category-image alt="" /></div>
+            <span class="explorer-label">
+              <span class="explorer-number" aria-hidden="true">02</span>
+              <span class="explorer-type">PGs</span>
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 28 28 4M5 4h23v23"/></svg>
+            </span>
+            <span class="explorer-art"><img data-category-image alt="" /></span>
+            <span class="explorer-content">Paying guest stays with a shared routine. <small>Browse listings →</small></span>
           </a>
           <a class="explorer-panel" href="listings.html?type=hostel" data-category="hostel">
-            <span class="explorer-number">03</span>
-            <span class="explorer-type">Hostels</span>
-            <div class="explorer-content">
-              <b>Community hostels</b>
-              <small>Study spaces, mess and people in the same chapter.</small>
-              <em>Browse listings <i aria-hidden="true">→</i></em>
-            </div>
-            <div class="explorer-art"><img data-category-image alt="" /></div>
+            <span class="explorer-label">
+              <span class="explorer-number" aria-hidden="true">03</span>
+              <span class="explorer-type">Hostels</span>
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 28 28 4M5 4h23v23"/></svg>
+            </span>
+            <span class="explorer-art"><img data-category-image alt="" /></span>
+            <span class="explorer-content">Study breaks with friends down the hall. <small>Browse listings →</small></span>
           </a>
           <a class="explorer-panel" href="listings.html?type=flat" data-category="flat">
-            <span class="explorer-number">04</span>
-            <span class="explorer-type">Flats</span>
-            <div class="explorer-content">
-              <b>Shared flats</b>
-              <small>More space, more independence, better with friends.</small>
-              <em>Browse listings <i aria-hidden="true">→</i></em>
-            </div>
-            <div class="explorer-art"><img data-category-image alt="" /></div>
+            <span class="explorer-label">
+              <span class="explorer-number" aria-hidden="true">04</span>
+              <span class="explorer-type">Flats</span>
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 28 28 4M5 4h23v23"/></svg>
+            </span>
+            <span class="explorer-art"><img data-category-image alt="" /></span>
+            <span class="explorer-content">Share a kitchen and set your own hours. <small>Browse listings →</small></span>
           </a>
         </div>
-      </div>
-    </section>
+      </section>
 
     <!-- ============ POPULAR COLLEGES ============ -->
     <section>
@@ -386,6 +391,7 @@
     <script src="js/main.js?v=r1"></script>
     <script src="js/home.js?v=r1"></script>
     <script src="js/experience.js?v=r1"></script>
+    <script src="js/cinematic/editorial.js"></script>
     <script src="js/cinematic/motion.js"></script>
   </body>
 </html>

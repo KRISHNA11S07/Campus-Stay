@@ -1,15 +1,61 @@
-# CampusStay cinematic redesign · R2.1
+# CampusStay cinematic redesign · R3
 
-**MOTION COMPLETE / FINAL MEDIA PENDING.** R2 and R2.1 remain local and uncommitted on `feat/campusstay-cinematic-redesign`. Its R1 checkpoint is `1f3a8e5bf25def0fd839327ef5640f40cb5ad56a`, the direct child of approved baseline `6db3cb15ba19d39d7f60d61cf59b28876e520ad0`. No hosted operations. Production remains blocked.
+**Implemented locally for review.** The [tracker](REFERENCE-SEQUENCES.md) records 06–09 as implemented, 05 awaiting film and 10–17 pending. The accepted R2.1 opening remains 3.80 s. Production remains blocked.
 
-## R2.1 motion polish
+### Pre-edit checkpoint
+
+- The isolated `feat/campusstay-cinematic-redesign` worktree was clean at `bb56e26a3975102f214d337fdc9f26f00a2945da`. The local tracking ref and GitHub head of [open draft PR #2](https://github.com/KRISHNA11S07/Campus-Stay/pull/2) matched. The combined R2 and R2.1 commit includes the opening source, styles and polish notes. Its parent is R1 at `1f3a8e5`.
+- Main was clean at `59673f260451d2a3dc9de08cfc8ab453ebfaa1fc`. External `before.json` records 146 index entries, tree `d34ef6be1354866c30b7f3337d2d3d93222f2598`, status, GitHub head and main checkpoint. The tracked runtime remained omitted in the isolated checkout. No index, branch, PR, deployment or production changes were requested for R3.
+
+### Acceptance for local review
+
+| Requirement | Result |
+|---|---|
+| Hero into editorial | PASS · Reversible image dimming, original privacy controls, no opening replay. |
+| Progressive typography | PASS · One paragraph with nine readable words, responsive three-line composition and deterministic reverse. |
+| Expanding photography in both directions | PASS · Original illustrative bedroom, changing crop and corners, no pin. |
+| Editorial gallery | PASS · Oversized heading, staggered pairs and compact sequence. |
+| All category destinations | PASS · Rooms, PGs, Hostels and Flats with matching filtered results. |
+| Responsive layouts | PASS · Eight requested Chrome viewports and additional resize and orientation cases. |
+| Reduced motion | PASS · Initial and live preference changes, stable imagery, readable copy and working links. |
+| R1 and R2 behaviour | PASS · Search, permission outcomes, auth menus, listings, history, touch and 3.80 s opening. |
+| Applicable regression suites | PASS · [Recorded results, blocked paths and untested scope](REGRESSION-TESTS.md). |
+| Visual evidence | PASS · Two recordings with return, timestamped sheets and 80 responsive screenshots outside Git. Visual review was sampled. |
+| Asset provenance | PASS · [Illustration sources, file sizes, rights status and replacement](ASSET-MANIFEST.md). Publication approval remains pending. |
+| Production isolation | PASS · Local fixtures and intercepted requests only. No hosted SQL, production Supabase or deployment. |
+
+### Complete R3 manifest
+
+15 paths in the isolated worktree, 11 modified and 4 new. Review outputs are separate from these repository paths.
+
+| State | Path |
+|---|---|
+| New | `assets/cinematic/editorial/daylight-compact.webp` |
+| New | `assets/cinematic/editorial/daylight.webp` |
+| Modified | `css/cinematic/components.css` |
+| New | `css/cinematic/editorial.css` |
+| Modified | `css/cinematic/tokens.css` |
+| Modified | `docs/cinematic/ASSET-MANIFEST.md` |
+| Modified | `docs/cinematic/DESIGN-SYSTEM.md` |
+| Modified | `docs/cinematic/MOTION-ARCHITECTURE.md` |
+| Modified | `docs/cinematic/PROGRESS.md` |
+| Modified | `docs/cinematic/REFERENCE-SEQUENCES.md` |
+| Modified | `docs/cinematic/REGRESSION-TESTS.md` |
+| Modified | `index.html` |
+| New | `js/cinematic/editorial.js` |
+| Modified | `js/cinematic/media.js` |
+| Modified | `js/cinematic/motion.js` |
+
+See [design decisions](DESIGN-SYSTEM.md) and [motion ownership](MOTION-ARCHITECTURE.md). Final hero footage, real hardware, publication rights and the existing release and recovery work remain open. No R4 scenes were added.
+
+## Historical R2.1 motion polish
 
 - Moved the existing symbol and name together earlier. The symbol clears the lettering before it reaches the navbar. Smoothed both aperture stages and their corner radii while preserving the portrait geometry and poster crop.
 - Balanced the desktop search against the headline. Made Skip intro clearer on desktop and preserved keyboard focus through the fade. The search form and navigation logic remain unchanged.
 - Changed only `js/cinematic/opening.js`, `css/cinematic/opening.css`, `css/cinematic/components.css` and the progress, motion, design and regression documents in this pass. The cumulative R2 file list below still applies. The separate R2.1 evidence directory includes the recordings and [test results](REGRESSION-TESTS.md).
 - The 3.80 s scene still uses the R1 posters. Final footage is pending. No later scene has started.
 
-## R2 opening
+## Historical R2 opening
 
 - Added `js/cinematic/opening.js` and `css/cinematic/opening.css`. Updated `index.html`, `css/cinematic/components.css` and the existing `js/cinematic/media.js` and `motion.js`. Updated all six cinematic documents. No dependency or binary asset changes.
 - One 3.80 s GSAP scene draws and moves the actual navigation mark, reveals an arched view of the study, then opens the existing search and navigation. Pointer, keyboard and scroll can bypass the scene. The hero exit reverses with scroll progress.

@@ -61,14 +61,19 @@
       context = gsap.context(() => {
         // Separate shells keep scroll independent from the timed entrance.
         const frame = gsap.quickSetter(hero.querySelector('.hero-parallax'), 'yPercent');
+        const light = gsap.quickSetter(hero.querySelector('.hero-aperture'), 'opacity');
         const copy = gsap.quickSetter(hero.querySelector('.hero-copy'), 'yPercent');
         const update = ({ progress }) => {
           frame(12 * progress);
+          light(1 - .56 * progress * progress);
           copy(-6 * progress);
         };
         ScrollTrigger.create({ id: 'hero-exit', trigger: hero, start: 'top top',
           end: 'bottom top', onUpdate: update, onRefresh: update });
+        const clearEditorial = window.CampusEditorial?.mount(root, gsap);
         return () => {
+          clearEditorial?.();
+          light(1);
           frame(0);
           copy(0);
         };

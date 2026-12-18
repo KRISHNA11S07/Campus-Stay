@@ -1,6 +1,6 @@
 # Media ownership and replacement
 
-The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film` or existing `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
+The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film`, `data-editorial-image` and `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
 
 ## Active assets
 
@@ -10,12 +10,25 @@ All paths below are relative to `assets/cinematic/`. The study and four category
 |---|---|---|---:|---|
 | study | posters/study.webp | 1672 × 941 | 183510 | Eager, high priority, 63% 50% focal position |
 | study, portrait through 48rem | posters/study-compact.webp | 704 × 941 | 130200 | Eager, high priority, 60% 50% |
+| editorial-01 | editorial/daylight.webp | 1672 × 941 | 205606 | Lazy, low priority, ends at 52% 54% |
+| editorial-01, portrait through 48rem | editorial/daylight-compact.webp | 864 × 941 | 120398 | Lazy, low priority, ends at 48% 50% |
 | room | categories/room.webp | 619 × 619 | 71888 | Lazy, centred |
 | pg | categories/pg.webp | 619 × 619 | 80034 | Lazy, centred |
 | hostel | categories/hostel.webp | 619 × 619 | 69060 | Lazy, centred |
 | flat | categories/flat.webp | 619 × 619 | 95526 | Lazy, centred |
 
 The decorative hero has empty alt text. Category descriptions identify the work as illustration. If a photo fails the independent frame and text remain. The hero uses an olive fallback. The brand and small control icons are original inline SVGs in `index.html`. Any future icon set can occupy `icons/`. The main-only sunset is excluded pending source and rights confirmation.
+
+## R3 bedroom provenance
+
+Both WebPs come from one original image generated for this phase with the built-in OpenAI image generator on 18 December 2026. The prompt described a modest student bedroom in Kolhapur, window light, a rust coverlet and a desk. No input images, people, existing listing, branded artwork or reference-site assets were used. The original PNG remains outside the served files. Sharp encoded the full image at quality 86 and the 864 × 941 crop starting at x446, y0 at quality 85. Together they occupy 326004 bytes on disk. Only the selected variant loads at a stable viewport.
+
+- `daylight.webp` SHA-256 `807a2692f68743bbde6ed86945b9965aa35b208b1a507117fe33f217136c022f`
+- `daylight-compact.webp` SHA-256 `1869c6b6eef0b1c2ea5a13c0cc1adb4188fb1440dea77f9d9c19cca6a4c4aa00`
+
+Status is illustrative development use. No third-party photo licence was acquired. Confirm publication rights and obtain owner approval or substitute authorized photography before public use. The R1 category files are reused unchanged. Their 619 px source width can soften on large or high-density displays. The R3 picture and the four galleries never populate property results. The failed bedroom retains its height and an olive field with a wordmark.
+
+To replace the room, edit only `editorial-01` in the catalogue and supply the files, dimensions, credit, alt and two-number percentage position for each crop. The binding offsets that endpoint by −5 and +9 percentage points at the narrowest mask. Check both ends in landscape and portrait. The animation has no file paths.
 
 ## Replacing media
 

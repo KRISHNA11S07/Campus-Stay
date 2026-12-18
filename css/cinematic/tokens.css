@@ -82,7 +82,7 @@
   --travel: cubic-bezier(.76,0,.24,1);
 }
 [data-theme="dark"] .home-page[data-experience="cinematic"],
-.home-page[data-experience="cinematic"] :where(#how, footer, .cinema-hero, .toast) {
+.home-page[data-experience="cinematic"] :where(#how, footer, .cinema-hero, .toast, #privacy-choices, .stay-story, .stay-explorer) {
   --surface: var(--ink);
   --text: var(--paper);
   --secondary: var(--cream);

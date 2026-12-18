@@ -25,7 +25,16 @@
     pg: category('pg', 'Illustration of twin beds in a paying guest room'),
     hostel: category('hostel', 'Illustration of hostel bunk beds'),
     flat: category('flat', 'Illustration of a shared living room'),
-    'editorial-01': { ...pending },
+    'editorial-01': {
+      alt: 'Illustration of sunlight falling across a rust-coloured bedspread beside a study desk',
+      credit: {
+        origin: 'Original AI-generated bedroom for CampusStay R3',
+        rights: 'Illustrative development use. Review or replace before publication.'
+      },
+      priority: 'low',
+      desktop: photo('editorial/daylight.webp', 1672, 941, '52% 54%'),
+      mobile: photo('editorial/daylight-compact.webp', 864, 941, '48% 50%')
+    },
     'gallery-01': { ...pending },
     'object-01': { ...pending },
     opening: {
@@ -53,7 +62,12 @@
     image.alt = entry.alt;
     image.width = variant.width;
     image.height = variant.height;
-    image.style.objectPosition = variant.position;
+    if (image.hasAttribute('data-editorial-image')) {
+      const [x, y] = variant.position.split(' ');
+      image.style.objectPosition = `calc(${x} - 5% * var(--inset)) calc(${y} + 9% * var(--inset))`;
+    } else {
+      image.style.objectPosition = variant.position;
+    }
     image.style.objectFit = variant.fit || 'cover';
     image.loading = entry.priority === 'high' ? 'eager' : 'lazy';
     image.fetchPriority = entry.priority;
@@ -235,6 +249,7 @@
   function render() {
     const host = document.querySelector('[data-film]');
     if (host) bindImage(host.querySelector('img'), film(host.dataset.film).poster);
+    document.querySelectorAll('[data-editorial-image]').forEach(img => bindImage(img, img.dataset.editorialImage));
     document.querySelectorAll('[data-category-image]').forEach(img => bindImage(img, img.closest('[data-category]').dataset.category));
   }
   window.CampusMedia = { bindImage, film, prepareVideo, mount };

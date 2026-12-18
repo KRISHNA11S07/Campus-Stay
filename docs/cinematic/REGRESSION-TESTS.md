@@ -1,4 +1,70 @@
-# R2.1 opening verification
+# R3 editorial verification
+
+**PASS for the local Chrome scope.** All review traffic used offline fixtures or the loopback review server. The SDK tests intercepted every request. No production runtime, remote SQL, real identity, deployment or hosted Supabase call.
+
+| Check | Result and evidence in the external R3 folder |
+|---|---|
+| R1 | PASS 22/22 in `R1-checks/regression.json`. Includes consent, menu, user links, FAQ, theme, location permission and stale location, wishlist, detail and retry. |
+| R2 | PASS 31/31 in `tests.json`. First entry, return, skip, resizing, interruption, authentication menus, geolocation, missing libraries, synthetic film and decoder failures. |
+| R2.1 | PASS 6/6 focus cases. `motion.json` covers 457 positions at each of 15 sizes, 3.80 s total. `geometry.json` includes eight sizes, 114 opening checkpoints and two 136-frame opening captures. `contrast.json` reports no below-threshold sampled hero pixels. |
+| Intercepted application suites | PASS `browser-flows.log` and `auth-runtime.log`. The cached SDK and synthetic identities exercise routing, callback, onboarding, inventory and account logic. |
+| Local preview | PASS `preview-check.json`. Guest, student and location-filtered listings with no external requests or page errors observed. |
+| R3 | PASS 28/28 in `editorial-results.json`. Eight layout and motion cases, twelve category/input combinations, six fallback cases, one lifecycle and resize case and one wheel/reversal case. |
+| Additional category checks | PASS 4/4 in `typed.json`. Each route filtered a mixed fixture to its single matching type and excluded the distant and pending controls. `repeat.json` records eight additional Hostels touch and Back cycles at y2644. |
+| FAIL | No outstanding failure in these runs. The fixes below describe the earlier failures. |
+| BLOCKED | The offline policy blocks the legacy remote auth decoration. Guest form navigation passed. The final film and publication review remain outstanding. |
+| NOT TESTED | Physical touch hardware, browser chrome changes on a real phone, other engines, actual screen-reader speech, real users or networks, hosted security, final video performance, production release and the separate historical backend issues. |
+
+### Reversal and layout
+
+At 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768, 768 × 1024, 430 × 932, 390 × 844 and 360 × 800, the suite sampled 0 through 100% every 10% for hero exit, illumination, frame, title and gallery. The gallery interval ran from first image entry to last image exit. The same offsets were checked in reverse. Each `samples-WIDTH.json` retains forward measurements. The suite compared colour, crop, focus point, scale, title and gallery transforms and panel positions on return. It checked coverage, document width, stable line positions and height, three authored lines and one accessible paragraph. No new layout-shift entry was observed during these scroll passes after initial settling.
+
+| Viewport | Calculated visible dimensions from sampled mask | Scroll offsets for illumination / expansion / title |
+|---|---|---|
+| 1440 × 900 | 921.6 × 576.72 → 1440 × 801 | 288–1043 / 656–1484 / 1630–2062 |
+| 390 × 844 | 304.2 × 351 → 390 × 487.5 | 228–663 / 265–906 / 832–1237 |
+
+Offsets are CSS pixels for the settled fixture with privacy preferences already saved. The first-visit consent path runs separately. Each of Rooms, PGs, Hostels and Flats was exercised with mouse, keyboard and touch, including preview, visible keyboard outline, filter, Back position and Forward navigation. All twelve final scroll offsets matched on Back. The isolated preview's default inventory has one nearby Room for the student. Other types may return an empty state there.
+
+Earlier runs caught overscan widening the document by 109 px at 1366 and 31 px at 390, late words starting bright after a jump, muted colour surviving a live preference change, and an intermittent 25 px Back offset on phone. The final implementation clips the figure, initializes every word, clears inline colours on teardown and excludes the gallery track from scroll anchoring. The first-run logs are retained separately.
+
+### Visual and performance evidence
+
+`CampusStay-R3-1440.mp4` contains 743 frames over 24.77 s with the return beginning around 14.67 s. `CampusStay-R3-390.mp4` contains 763 over 25.43 s with return around 15.07 s. Both start with the already completed hero. These are 30 fps encodings of browser frames at controlled scroll positions. Numeric checks covered all 1,506 positions for image coverage, overflow, progress direction and intro state. FFmpeg decoded both outputs for frame counts and pixel variation. Visual inspection was sampled. The `contact-*` overview and `progress-a-*` and `progress-b-*` sheets show timestamps from the nearest recorded frames. In these sheets gallery 100% means Flats fully presented, before the return. `responsive/` holds ten screenshots per size. The loopback preview uses port 8133.
+
+A separate headless Chrome 159.0.8154.59 run advanced and reversed scroll over 300 animation-frame intervals per size after settling. `performance.json` records a median interval of 16.7 ms on both, 95th percentile 16.9 ms at 1440 × 900 and 17.2 ms at 390 × 844. The browser reported one layout and zero layouts respectively during these passes. No long tasks or added layout-shift entries were observed during those intervals. This synthetic local probe excludes navigation startup and cannot predict physical-device frame delivery.
+
+### Repeat locally
+
+Use the isolated worktree as current directory and a fresh copy of the external evidence harness. Set `$evidence` to that copy and retain the R0 library cache location in both preview helpers. Use the Chrome, Node, Playwright, Sharp and cached SDK setup below, with FFmpeg and FFprobe available. Start `node "$evidence/preview.cjs"` separately for the loopback check. The harnesses, output files and fixture-only dependencies remain external as in R1 and R2.
+
+```powershell
+node "$evidence/R1-checks/regress.cjs"
+node "$evidence/checks.cjs"
+node "$evidence/focus.cjs"
+node "$evidence/sample.cjs" after
+node "$evidence/motion-test.cjs"
+node "$evidence/frames.cjs" all
+node "$evidence/contrast.cjs"
+node "$evidence/frames.cjs" film
+foreach ($width in 1440,390) {
+  ffmpeg -framerate 30 -i "$evidence/play-$width/%03d.jpg" -an -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart "$evidence/CampusStay-R2.1-$width.mp4"
+}
+node "$evidence/analyze.cjs"
+node "$evidence/check-preview.cjs"
+node supabase/tests/browser-flows.cjs
+node supabase/tests/auth-runtime.cjs
+node "$evidence/editorial.cjs"
+node "$evidence/typed.cjs"
+node "$evidence/repeat.cjs"
+node "$evidence/responsive.cjs"
+node "$evidence/film.cjs"
+node "$evidence/sheets.cjs"
+node "$evidence/perf.cjs"
+git diff --check
+```
+
+## Historical R2.1 opening verification
 
 The R2.1 evidence directory is separate from the original R2 captures. Chrome used the same synthetic requests and local dependencies. The measurements below compare the verified R2 files with the refined timeline.
 

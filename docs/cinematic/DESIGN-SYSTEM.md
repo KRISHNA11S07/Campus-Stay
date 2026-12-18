@@ -1,6 +1,6 @@
-# CampusStay · R2.1 design system
+# CampusStay · R3 design system
 
-The homepage starts with a quiet study by a window. The dark left wall holds a single high-contrast heading, a location-aware form and a line of supporting copy. The bright right side carries the image. Portrait crops lift the view of the window above the copy. A custom line drawing of a sun inside an arch sits with the wordmark. The four existing category links continue on warm paper. They stay separate from live inventory.
+The homepage starts with a quiet study by a window. The dark left wall holds a single high-contrast heading, a location-aware form and a line of supporting copy. The bright right side carries the image. Portrait crops lift the view of the window above the copy. A custom line drawing of a sun inside an arch sits with the wordmark. The ink field continues through the statement, expanding bedroom and four category links. Live inventory keeps its existing surface and data.
 
 ## Style ownership
 
@@ -8,8 +8,25 @@ Only `index.html` loads this stack. Scope is `.home-page[data-experience="cinema
 
 1. `css/cinematic/tokens.css` owns faces, palette, type sizes, spacing, transitions and layers. The stored theme changes the reading surfaces. The hero, steps and existing footer keep their dark treatment.
 2. `layout.css` owns box sizing, native controls, keyboard rings, headings, safe containers and stage geometry. A `.stage` is isolated, with a 100vh fallback and a 100svh minimum. It can grow with text. `.bleed` fills its containing block. `.editorial-grid` uses 7 and 5 fractions, then stacks. `.pin-stage`, `.overlay` and `.object` reserve future geometry only. A stage should use sticky positioning or a JS pin, never both.
-3. `components.css` owns navigation, form, explorer, existing sections, dynamic listing and account HTML, status and consent controls. Breakpoints are adjacent to their owners. Native CSS nesting requires a current browser.
+3. `components.css` owns navigation, form, existing non-gallery sections, dynamic listing and account HTML, status and consent controls. Breakpoints are adjacent to their owners. Native CSS nesting requires a current browser.
 4. `opening.css` owns only the first-visit state, media layers and scrims, skip and playback controls. The mark shares the final navbar link and existing Instrument Serif faces. The arch comes from the CampusStay symbol. Its top corners mirror the sunrise arc. The lower corners remain square as the frame widens.
+
+5. `editorial.css` owns statement line composition, the visible photo frame and the gallery. The existing dark tokens also cover the privacy choices in their original location. Consent stays in flow and can be managed without covering the search or gallery.
+
+### R3 · A room in daylight
+
+“Every new beginning deserves a place to call home.” is a single paragraph. Nine inline words and two authored breaks form a three-line staircase. Regular Instrument Serif gives way to italic on the last line. Text starts at 10.4vw with bounds on wide screens. On narrow screens it uses 11.5vw with shorter indents. No split or duplicate accessible text is generated. Ink behind the statement gives the starting grey-brown `#968F7B` a calculated contrast of 5.89 to 1 and the final paper 17.81 to 1. The apricot accent measures 9.75 to 1.
+
+The top corners of the bedroom echo the softer geometry of the opening. The mask widens to the page edges over a fixed layout box. The next section pairs a short DM Sans guide and illustration notice on the left with a right-aligned two-line serif heading. Its italic second line picks up the colour of the bedspread. Labels, two-digit indices, directional arrows and focus rings live outside the moving images.
+
+| Link in reading order | Wide layout on 12 tracks | Through 48rem |
+|---|---|---|
+| Rooms | Tracks 1–6, 6:7 | 90% wide, 5:6 |
+| PGs | Tracks 8–12, 5:4, lowered 14vw | Right-aligned, 94% wide, 5:4 |
+| Hostels | Tracks 2–6, square | 82% wide, 8:9 |
+| Flats | Tracks 7–12, 7:6, lowered 8vw | Full column, 5:4 |
+
+Tablet portrait and phone use one column, nearer spacing, a heading above its guide and no row offsets. The gallery keeps four real anchors in visual and keyboard order. Hover and visible focus expose an ink caption. A first touch previews, a second opens. The hint appears on coarse pointers. Link targets and labels remain available without images, scripts or motion. After Flats, the existing campus search resumes with ordinary section spacing. No colour transition or new subsequent scene runs.
 
 ### Opening and hero
 
@@ -45,4 +62,4 @@ Local Latin WOFF2 subsets use swap. Only regular display is preloaded. Times New
 
 Above 74rem, the search form uses a 41vw maximum capped at 45rem, with 0.5rem top, bottom and right padding and a 1rem submit label. At 1440 px the form is 590 px wide beneath a 608 px headline line. The desktop Skip intro uses a 1rem label and a quiet border on an ink wash. Its 44 px minimum height, arrow and location stay fixed. Keyboard focus adds an underline and separates the warm outline from the solid ink background by 5 px.
 
-Desktop uses a full navigation row. At 74rem the menu becomes an absolute disclosure anchored to a bounded navbar, outside its flex sizing. At 48rem the copy settles into the lower portion of the poster and the grid stacks. At 37rem the search controls tighten and category links become a column. Safe-area insets and a dvh menu cap accommodate mobile browser controls. Test short landscape, long names, large text, missing images and real touch before release.
+Desktop uses a full navigation row. At 74rem the menu becomes an absolute disclosure anchored to a bounded navbar, outside its flex sizing. At 48rem the copy settles into the lower portion of the poster and the grid stacks. At 37rem the search controls tighten. Safe-area insets and a dvh menu cap accommodate mobile browser controls. Test short landscape, long names, large text, missing images and real touch before release.
