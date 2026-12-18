@@ -1,0 +1,136 @@
+/* The main document is the fallback. Only a first, motion-enabled visit opts in. */
+:where(.home-page[data-experience="cinematic"]) {
+  --ink-wash: rgb(14 18 1 / 68%);
+  --film-wash: rgb(14 18 1 / 72%);
+  --film-fade: 600ms;
+  .navbar .logo em { margin-inline-start: .055em; }
+  .hero-aperture, .hero-parallax, .hero-media, .hero-media video,
+  .hero-aperture::before, .hero-aperture::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-aperture {
+    z-index: var(--z-photo);
+    isolation: isolate;
+    overflow: clip;
+    pointer-events: none;
+    background: var(--olive);
+  }
+  .hero-media {
+    isolation: isolate;
+    transform-origin: 71% 46%;
+  }
+  .hero-media video {
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--film-fade) var(--ease);
+  }
+  .hero-media video.is-playing { opacity: 1; }
+  .hero-aperture::after {
+    content: "";
+    opacity: var(--scrim, 1);
+    background:
+      linear-gradient(180deg, var(--shade), var(--veil) 15%, var(--clear) 25%, var(--clear) 70%, var(--shade)),
+      linear-gradient(90deg, var(--shade), var(--reading-shade) 44%, var(--clear) 70%);
+  }
+  /* For changing footage protect the entire text area even on a white frame. */
+  .hero-aperture::before {
+    content: "";
+    z-index: 1;
+    opacity: 0;
+    transition: opacity var(--film-fade) var(--ease);
+    background:
+      linear-gradient(180deg, var(--film-wash) 12%, var(--clear) 26%, var(--clear) 70%, var(--film-wash) 88%),
+      linear-gradient(90deg, var(--film-wash) 5%, var(--ink-wash) 53%, var(--clear) 78%);
+  }
+  .hero-aperture.has-film::before { opacity: 1; }
+  .hero-aperture.has-film::after {
+    opacity: 0;
+    transition: opacity var(--film-fade) var(--ease);
+  }
+  .film-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .55em;
+    font-size: var(--small);
+  }
+  .film-toggle[hidden], .film-toggle .play-triangle,
+  .film-toggle.paused .pause-bars { display: none; }
+  .film-toggle.paused .play-triangle { display: block; }
+  .intro-skip {
+    display: none;
+    position: absolute;
+    z-index: var(--z-notice);
+    inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
+    top: calc(100vh - 5rem);
+    top: calc(100svh - max(1.5rem, env(safe-area-inset-bottom)) - 44px);
+    align-items: center;
+    gap: .8em;
+    min-height: 44px;
+    color: var(--cream);
+    font-size: var(--small);
+    font-weight: 500;
+  }
+  @media (width > 74rem) {
+    .intro-skip {
+      font-size: 1rem;
+      font-weight: 550;
+      padding-inline: 1.1em;
+      border: 1px solid var(--light-line);
+      border-radius: var(--pill);
+      background: var(--ink-wash);
+    }
+  }
+  .intro-skip:hover { color: var(--apricot); }
+  .intro-skip:focus-visible {
+    /* Keep the keyboard target through the timeline's inline autoAlpha fade. */
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--paper);
+    background: var(--ink);
+    outline-offset: 5px;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
+  .intro-skip:focus-visible ~ main .hero-actions { visibility: hidden; }
+
+  &[data-intro] {
+    background: var(--ink);
+    --nav-rule: var(--clear);
+    .intro-skip { display: inline-flex; }
+    .navbar .logo { white-space: nowrap; }
+    .navbar .logo svg { overflow: visible; }
+  }
+  &[data-intro="waiting"] main { visibility: hidden; }
+  &[data-intro="playing"] .cinema-hero :is(.nav-links, .nav-actions, .hero-actions, .hero-copy > *) {
+    opacity: 0;
+  }
+  &[data-intro="playing"] .hero-aperture { --scrim: 0; }
+
+  /* On small landscape screens the desk falls under the supporting copy. */
+  @media (48rem < width <= 74rem) {
+    .hero-aperture { --reading-shade: rgb(14 18 1 / 56%); }
+  }
+  @media (max-width: 48rem) {
+    .hero-media { transform-origin: 53% 36%; }
+    .hero-aperture::after {
+      background:
+        linear-gradient(180deg, var(--shade), var(--veil) 20%, var(--reading-shade) 47%, var(--shade) 73%, var(--shade)),
+        linear-gradient(90deg, var(--shade), var(--clear) 95%);
+    }
+    .hero-aperture::before {
+      background: linear-gradient(180deg, var(--film-wash) 12%, var(--veil) 24%, var(--ink-wash) 40%, var(--film-wash));
+    }
+  }
+  @media (max-width: 37rem) {
+    .film-toggle { width: 44px; justify-content: center; }
+    .film-toggle span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media video, .hero-aperture::before, .hero-aperture.has-film::after { transition: none; }
+  }
+}

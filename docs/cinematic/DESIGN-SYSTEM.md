@@ -1,0 +1,65 @@
+# CampusStay · R3 design system
+
+The homepage starts with a quiet study by a window. The dark left wall holds a single high-contrast heading, a location-aware form and a line of supporting copy. The bright right side carries the image. Portrait crops lift the view of the window above the copy. A custom line drawing of a sun inside an arch sits with the wordmark. The ink field continues through the statement, expanding bedroom and four category links. Live inventory keeps its existing surface and data.
+
+## Style ownership
+
+Only `index.html` loads this stack. Scope is `.home-page[data-experience="cinematic"]`. Selector nesting under `:where(...)` keeps the base specificity low. The top-level font declarations are local to this document.
+
+1. `css/cinematic/tokens.css` owns faces, palette, type sizes, spacing, transitions and layers. The stored theme changes the reading surfaces. The hero, steps and existing footer keep their dark treatment.
+2. `layout.css` owns box sizing, native controls, keyboard rings, headings, safe containers and stage geometry. A `.stage` is isolated, with a 100vh fallback and a 100svh minimum. It can grow with text. `.bleed` fills its containing block. `.editorial-grid` uses 7 and 5 fractions, then stacks. `.pin-stage`, `.overlay` and `.object` reserve future geometry only. A stage should use sticky positioning or a JS pin, never both.
+3. `components.css` owns navigation, form, existing non-gallery sections, dynamic listing and account HTML, status and consent controls. Breakpoints are adjacent to their owners. Native CSS nesting requires a current browser.
+4. `opening.css` owns only the first-visit state, media layers and scrims, skip and playback controls. The mark shares the final navbar link and existing Instrument Serif faces. The arch comes from the CampusStay symbol. Its top corners mirror the sunrise arc. The lower corners remain square as the frame widens.
+
+5. `editorial.css` owns statement line composition, the visible photo frame and the gallery. The existing dark tokens also cover the privacy choices in their original location. Consent stays in flow and can be managed without covering the search or gallery.
+
+### R3 · A room in daylight
+
+“Every new beginning deserves a place to call home.” is a single paragraph. Nine inline words and two authored breaks form a three-line staircase. Regular Instrument Serif gives way to italic on the last line. Text starts at 10.4vw with bounds on wide screens. On narrow screens it uses 11.5vw with shorter indents. No split or duplicate accessible text is generated. Ink behind the statement gives the starting grey-brown `#968F7B` a calculated contrast of 5.89 to 1 and the final paper 17.81 to 1. The apricot accent measures 9.75 to 1.
+
+The top corners of the bedroom echo the softer geometry of the opening. The mask widens to the page edges over a fixed layout box. The next section pairs a short DM Sans guide and illustration notice on the left with a right-aligned two-line serif heading. Its italic second line picks up the colour of the bedspread. Labels, two-digit indices, directional arrows and focus rings live outside the moving images.
+
+| Link in reading order | Wide layout on 12 tracks | Through 48rem |
+|---|---|---|
+| Rooms | Tracks 1–6, 6:7 | 90% wide, 5:6 |
+| PGs | Tracks 8–12, 5:4, lowered 14vw | Right-aligned, 94% wide, 5:4 |
+| Hostels | Tracks 2–6, square | 82% wide, 8:9 |
+| Flats | Tracks 7–12, 7:6, lowered 8vw | Full column, 5:4 |
+
+Tablet portrait and phone use one column, nearer spacing, a heading above its guide and no row offsets. The gallery keeps four real anchors in visual and keyboard order. Hover and visible focus expose an ink caption. A first touch previews, a second opens. The hint appears on coarse pointers. Link targets and labels remain available without images, scripts or motion. After Flats, the existing campus search resumes with ordinary section spacing. No colour transition or new subsequent scene runs.
+
+### Opening and hero
+
+The opening uses ink for the field, paper for Campus and apricot for the italic Stay. The accent settles to paper in the navbar. Wide screens use a right-hand aperture over the window and more space to the left for the text. Portrait screens hold the brand higher, open the arch on the centre line below it, then bring the hero content up from a shorter distance. Compact media through 48rem in portrait uses its own crop. The desktop crop remains available for wider tablets.
+
+The background sits below live controls. The aperture clips only its own contents. One nested shell takes vertical scroll displacement, another scales the picture inside the opening. A separate overlay darkens bright video behind reading areas. At small landscape widths the poster needs more shade where the description crosses the desk. The skip control observes horizontal and bottom safe insets. Search, auth, category, owner and listing hooks keep their existing data paths.
+
+The previous order was styles → premium → ultra → apple-polish → luxe → liquid-glass → experience. Repeated selectors for the nav, glass positioning, loader, heading, transitions and reveals crossed these layers. The homepage opts out as a unit. All seven files and every other HTML consumer remain unchanged. The shared JS still supplies real role-dependent links, menu contents and data. There is no page-wide overflow clipping or importance override.
+
+## Palette and controls
+
+| Role | Decision |
+|---|---|
+| Ink and reading surfaces | `#0E1201` and `#FFF7E5`. Use `#FFF0CA` for warmer emphasis on ink. |
+| Text and actions | `#343520` secondary and button fill. Light UI uses a darker rust `#8C4222` for small accent text. `#BC6F45` accents the rules. Dark UI uses `#EFAB7A`. |
+| Semantic tokens | `--surface`, `--text`, `--secondary`, `--muted`, `--action`, `--on-action`, `--hover`, `--disabled`, `--focus`, `--line`, `--shade`, `--reading-shade`, `--veil`, `--error` and `--success` separate state from pigment. Never rely solely on colour for feedback. |
+| Controls | At least 44 CSS px for primary actions and menu triggers. Warm focus ring with dark separation. Consent sits in normal flow immediately after the hero. The compact menu scrolls internally on short screens. |
+| Rhythm | `--s1` to `--s4`, fluid `--section`, `--gutter` and 108rem content cap. Corners use `--radius`, `--round` and `--pill`. Layer order runs from photo and scrim through content, overlays, nav and notices. |
+
+## Type decision
+
+The comparison used both regular and italic faces with the same two statements, controls and backgrounds. Cormorant Garamond 500 was wider and lighter at the same size. Instrument Serif 400 left more breathing room for the desk and supported a stable two-line heading at the eight review widths. The existing commercial Quincy files have no established redistribution evidence here. Earlier pages use externally loaded Inter and Outfit. They retain their own font stacks.
+
+| Role | Local font | Usage |
+|---|---|---|
+| Display | Instrument Serif regular 400 | `--display`, headline, responsive brand and titles. `--headline` uses viewport width and height with bounds. |
+| Editorial | Instrument Serif italic 400 | The concluding thought and title emphasis. `--editorial` provides the italic title style. |
+| Functional | DM Sans variable 100–1000 | `--ui` for navigation, form controls, description, listing title, price and status. Inputs use at least 16 CSS px at default settings. |
+
+Local Latin WOFF2 subsets use swap. Only regular display is preloaded. Times New Roman with metric adjustments, Georgia and generic serif cover loading or missing files. Arial and generic sans cover UI. Image dimensions, the stage minimum and form geometry reserve space while assets load. Additional scripts need appropriate supported fonts and language review. Font failures were injected separately.
+
+## Responsive review
+
+Above 74rem, the search form uses a 41vw maximum capped at 45rem, with 0.5rem top, bottom and right padding and a 1rem submit label. At 1440 px the form is 590 px wide beneath a 608 px headline line. The desktop Skip intro uses a 1rem label and a quiet border on an ink wash. Its 44 px minimum height, arrow and location stay fixed. Keyboard focus adds an underline and separates the warm outline from the solid ink background by 5 px.
+
+Desktop uses a full navigation row. At 74rem the menu becomes an absolute disclosure anchored to a bounded navbar, outside its flex sizing. At 48rem the copy settles into the lower portion of the poster and the grid stacks. At 37rem the search controls tighten. Safe-area insets and a dvh menu cap accommodate mobile browser controls. Test short landscape, long names, large text, missing images and real touch before release.
