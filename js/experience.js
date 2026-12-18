@@ -1,60 +1,58 @@
-/* CampusStay accommodation explorer — CSS owns the animation; this only
-   supplies listing images and provides a clear touch equivalent for hover. */
-(function () {
+/* Homepage interactions are available with native scrolling and without GSAP. */
+(() => {
   'use strict';
+  const root = document.querySelector('.home-page[data-experience="cinematic"]');
+  if (!root || root.dataset.interactions) return;
+  root.dataset.interactions = 'ready';
 
-  /* Curated fallback images per category in case LISTINGS data is empty */
-  var FALLBACK_IMAGES = {
-    room: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1100&auto=format&fit=crop',
-    pg: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=1100&auto=format&fit=crop',
-    hostel: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=1100&auto=format&fit=crop',
-    flat: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1100&auto=format&fit=crop'
-  };
+  const menu = root.querySelector('.mobile-menu');
+  const trigger = root.querySelector('.hamburger');
+  const panels = root.querySelectorAll('.explorer-panel');
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+  function preview(selected) {
+    panels.forEach(panel => panel.classList.toggle('is-expanded', panel === selected));
+  }
 
-  var imageFor = function (type) {
-    /* Prefer a real listing image if available */
-    if (Array.isArray(window.LISTINGS)) {
-      var match = window.LISTINGS.find(function (listing) { return listing.type === type; });
-      if (match && match.images && match.images[0]) return match.images[0];
+  trigger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  menu.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    setOpen(false);
+    if (link.hash && link.pathname === location.pathname) {
+      const target = document.getElementById(link.hash.slice(1));
+      target?.setAttribute('tabindex', '-1');
+      target?.focus({ preventScroll: true });
     }
-    return FALLBACK_IMAGES[type] || '';
-  };
-
-  function initExplorer() {
-    var panels = Array.from(document.querySelectorAll('.explorer-panel[data-category]'));
-    if (!panels.length) return;
-
-    /* Assign images to each panel */
-    panels.forEach(function (panel) {
-      var image = panel.querySelector('[data-category-image]');
-      var source = imageFor(panel.dataset.category);
-      if (image && source) {
-        image.src = source;
-      }
-
-      /* Touch interaction: first tap expands, second navigates */
-      panel.addEventListener('click', function (event) {
-        if (!matchMedia('(pointer: coarse)').matches) return;
-        if (!panel.classList.contains('is-expanded')) {
-          event.preventDefault();
-          panels.forEach(function (item) { item.classList.remove('is-expanded'); });
-          panel.classList.add('is-expanded');
-        }
-        /* If already expanded, the default navigation proceeds */
-      });
-    });
-
-    /* Clicking outside any panel collapses all */
-    document.addEventListener('click', function (event) {
-      if (!event.target.closest('.explorer-panel')) {
-        panels.forEach(function (panel) { panel.classList.remove('is-expanded'); });
+  });
+  function dismiss(event) {
+    if (!menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+    if (!event.target.closest('.explorer-panel')) preview(null);
+  }
+  document.addEventListener('focusin', dismiss);
+  document.addEventListener('pointerdown', dismiss);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || menu.querySelector('.user-dropdown.open')) return;
+    if (menu.classList.contains('open')) {
+      setOpen(false);
+      trigger.focus();
+    }
+    preview(null);
+  });
+  window.addEventListener('resize', () => {
+    if (!trigger.getClientRects().length) setOpen(false);
+  });
+  panels.forEach(panel => {
+    panel.addEventListener('click', event => {
+      if (event.defaultPrevented || event.detail === 0 || event.button !== 0 ||
+          event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      const touch = event.pointerType ? event.pointerType === 'touch' : matchMedia('(pointer: coarse)').matches;
+      if (touch && !panel.classList.contains('is-expanded')) {
+        event.preventDefault();
+        preview(panel);
       }
     });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initExplorer, { once: true });
-  } else {
-    initExplorer();
-  }
+  });
 })();

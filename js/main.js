@@ -45,7 +45,8 @@ const CS = {
   /* ---------- navbar + mobile menu ---------- */
   initNav() {
     const nav = document.querySelector('.navbar');
-    if (nav) {
+    const cinematic = document.body.matches('.home-page[data-experience="cinematic"]');
+    if (nav && !cinematic) {
       let ticking = false;
       const updateNav = () => {
         nav.classList.toggle('scrolled', window.scrollY > 15);
@@ -59,7 +60,7 @@ const CS = {
 
     const burger = document.querySelector('.hamburger');
     const mobileMenu = document.querySelector('.mobile-menu');
-    if (burger && mobileMenu) {
+    if (burger && mobileMenu && !cinematic) {
       burger.addEventListener('click', () => {
         const open = mobileMenu.classList.toggle('open');
         burger.setAttribute('aria-expanded', String(open));
@@ -799,7 +800,7 @@ const CS = {
           <div class="cookie-copy"><span class="cookie-mark" aria-hidden="true">◌</span><div><strong>Your privacy, clearly handled.</strong><p>We use essential cookies to keep your account secure, plus optional cookies to improve the experience.</p><a href="help.html#privacy">Learn more</a></div></div>
           <div class="cookie-manage"><label><input type="checkbox" data-cookie-analytics> Allow experience analytics</label></div>
           <div class="cookie-actions"><button type="button" class="btn btn-ghost btn-sm" data-cookie-reject>Reject non-essential</button><button type="button" class="btn btn-ghost btn-sm" data-cookie-manage>Manage preferences</button><button type="button" class="btn btn-primary btn-sm" data-cookie-accept>Accept all</button></div>`;
-        document.body.appendChild(banner);
+        (document.getElementById('privacy-choices') || document.body).appendChild(banner);
         const close = (analytics) => {
           CS.store('cookie-consent', { essential: true, analytics: Boolean(analytics), updatedAt: new Date().toISOString() });
           banner.classList.remove('show');
@@ -823,6 +824,11 @@ const CS = {
 document.addEventListener("DOMContentLoaded", () => {
   CS.initTheme();
   CS.initNav();
+  if (document.body.matches('.home-page[data-experience="cinematic"]')) {
+    // The homepage owns its navigation disclosure and motion lifecycle.
+    CS.initCookieConsent();
+    return;
+  }
   CS.initReveal();
   CS.initSmoothScroll();
   CS.initPreloader();
