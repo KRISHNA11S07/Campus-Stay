@@ -34,7 +34,7 @@
       window.CampusOpening?.finish();
       return;
     }
-    let scroll, context, observer, timer;
+    let scroll, context, story, observer, timer;
     const tick = seconds => scroll.raf(seconds * 1000);
     const refresh = () => {
       if (signal.aborted) return;
@@ -48,6 +48,9 @@
       clearTimeout(timer);
       observer?.disconnect();
       gsap.ticker.remove(tick);
+      // Settle native scrolling before destroy so Lenis's pending velocity reset
+      // cannot put its root classes back during reduced motion or pagehide.
+      scroll?.stop();
       scroll?.destroy();
       context?.revert();
     }, { once: true });
@@ -71,6 +74,8 @@
         ScrollTrigger.create({ id: 'hero-exit', trigger: hero, start: 'top top',
           end: 'bottom top', onUpdate: update, onRefresh: update });
         const clearEditorial = window.CampusEditorial?.mount(root, gsap);
+        // Keep the story independently reversible if its illustrations fail.
+        story = gsap.context(() => window.CampusStory?.mount(root, gsap, ScrollTrigger), root);
         return () => {
           clearEditorial?.();
           light(1);
@@ -89,6 +94,13 @@
       window.addEventListener('resize', refresh, { signal });
       window.addEventListener('orientationchange', refresh, { signal });
       document.fonts?.ready.then(refresh);
+      root.querySelectorAll('[data-story-image]').forEach(image => {
+        image.addEventListener('load', refresh, { signal });
+        image.addEventListener('error', () => {
+          story.revert();
+          refresh();
+        }, { signal });
+      });
       if (window.ResizeObserver) {
         observer = new ResizeObserver(refresh);
         observer.observe(root.querySelector('main'));

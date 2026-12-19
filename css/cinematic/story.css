@@ -1,0 +1,147 @@
+/* The first unpack. In normal flow until the shared motion session mounts. */
+:where(.home-page[data-experience="cinematic"]) {
+  .unpack {
+    padding: 0;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-anchor: none;
+  }
+  .unpack-room {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: center;
+    padding-bottom: var(--s4);
+  }
+  .unpack-copy .kicker { color: var(--apricot); }
+  #unpack-title {
+    font-size: min(8.5vw, 10.25rem);
+    line-height: .95;
+    text-wrap: initial;
+  }
+  #unpack-title em { font: italic 1em/.95 var(--display); color: var(--apricot); }
+  .unpack-note {
+    max-width: 38ch;
+    margin: var(--s4) 0 0 12%;
+    font-size: var(--lead);
+    text-wrap: pretty;
+  }
+  .unpack-note p { color: var(--cream); }
+  .unpack-note p + p { margin-top: 1em; }
+  .unpack-portrait { margin: 0; }
+  .unpack-light {
+    overflow: clip;
+    display: grid;
+    place-items: center;
+    height: clamp(min(32vw, 50rem), 79svh, min(50vw, 61rem));
+    border-radius: 48% 48% var(--radius) var(--radius) / 34% 34% var(--radius) var(--radius);
+    background: radial-gradient(ellipse at top left, var(--clay), var(--olive) 70%);
+  }
+  .unpack-light img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .unpack-light:has(img:not([src]))::after, .unpack-light[data-unavailable]::after {
+    content: "CampusStay";
+    font: italic var(--mark) var(--display);
+  }
+  .unpack img:not([src]), .unpack-items [data-unavailable] { display: none; }
+  .unpack-portrait figcaption {
+    margin-top: var(--s2);
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    font-size: var(--small);
+    color: var(--cream);
+  }
+  .unpack-portrait figcaption::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--light-line);
+  }
+  .unpack-portrait figcaption span { order: 1; color: var(--apricot); }
+
+  .unpack-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    overflow: clip;
+    isolation: isolate;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .unpack-window {
+    position: absolute;
+    width: min(46vw, 72svh);
+    color: var(--apricot);
+    opacity: .54;
+  }
+  .unpack-words {
+    text-align: center;
+    color: var(--paper);
+    font: 400 min(9.4vw, 14.5svh)/.88 var(--display);
+    letter-spacing: var(--tight);
+    position: relative;
+    padding: .15em .25em .28em;
+    margin-top: .36em;
+  }
+  .unpack-words em { color: var(--apricot); }
+  .unpack-items { position: absolute; inset: 0; }
+  .unpack-items .object {
+    /* Motion offsets are relative to each object's resting centre. */
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) rotate(var(--angle));
+  }
+  .unpack-items img { width: 100%; height: auto; filter: drop-shadow(.5vw 1.2vw 1vw var(--shade)); }
+  .unpack-bag { --x: 12.9%; --y: 39%; --angle: -9deg; width: min(17.6vw, 28.5svh); }
+  .unpack-book { --x: 83%; --y: 27%; --angle: 13deg; width: min(16.5vw, 26svh); }
+  .unpack-key { --x: 81%; --y: 74%; --angle: -16deg; width: min(12vw, 20svh); }
+  .unpack-lamp { --x: 17.3%; --y: 79%; --angle: 6deg; width: min(15vw, 23.5svh); }
+  .unpack-headphones { --x: 30%; --y: 12%; --angle: -11deg; width: min(8.3vw, 12.8svh); }
+
+  @media (max-width: 48rem) {
+    .unpack-room { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+    .unpack-copy { display: contents; }
+    #unpack-title { font-size: 15vw; margin-top: -.12em; }
+    .unpack-copy .kicker { margin: 0; }
+    .unpack-portrait { grid-row: 3; width: 83%; justify-self: end; }
+    .unpack-light { height: clamp(55vw, 56svh, 90vw); }
+    .unpack-note { max-width: 39ch; margin: 0 5% 0 0; }
+  }
+  @media (orientation: portrait) {
+    .unpack-window { width: min(85vw, 41svh); }
+    .unpack-words { font-size: min(16vw, 8.2svh); }
+    .unpack-bag { --x: 21.6%; --y: 15%; width: min(30.5vw, 15svh); }
+    .unpack-book { --x: 24%; --y: 85.5%; width: min(28vw, 13.8svh); }
+    .unpack-key { --x: 52.5%; --y: 11%; width: min(13.5vw, 7svh); }
+    .unpack-lamp { --x: 75%; --y: 85.5%; width: min(32vw, 14.3svh); }
+    .unpack-headphones { --x: 80%; --y: 17%; width: min(22.5vw, 11.5svh); }
+  }
+
+  /* Only the inner scene sticks. The following campus controls stay in document flow. */
+  .unpack.is-moving {
+    .unpack-journey { height: 245svh; }
+    .unpack-stage { position: sticky; top: 0; background: var(--surface); }
+    .unpack-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      opacity: var(--dusk, 1);
+    }
+    .unpack-window { opacity: var(--line-opacity); }
+    .unpack-words em { color: color-mix(in srgb, var(--apricot) var(--tint, 100%), currentColor); }
+    .unpack-stage.is-day {
+      .unpack-words { color: var(--text); }
+      .unpack-window { color: var(--accent); }
+      .unpack-words em { color: color-mix(in srgb, var(--accent) var(--tint), currentColor); }
+    }
+    @media (max-width: 48rem), (pointer: coarse) {
+      .unpack-journey { height: 196svh; }
+    }
+  }
+  [data-theme="dark"] & .unpack.is-moving .unpack-stage::before {
+    background: var(--olive);
+    opacity: var(--glow, 0);
+  }
+}

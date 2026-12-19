@@ -1,4 +1,28 @@
-# CampusStay cinematic redesign · R3
+# CampusStay cinematic redesign · R4.1
+
+**Ready for owner review.** Sequence 11 now contains exactly five cutouts. The lamp and headphones join the three retained objects. The introduction, original SVG, theme logic, scroll length and 3.80 s opening are unchanged. No R5 work. [Preview](http://127.0.0.1:8145/review.html) · [Comparison report](http://127.0.0.1:8145/proof/) · [Evidence and limits](REGRESSION-TESTS.md). The external CampusStay-R4.1 folder also contains `Phase-R4.1.html` and `start.ps1`. R4 remains available as separate evidence.
+
+The starting worktree held the 20 unstaged R4 paths at `be624cfd8da5910c243dbf19504f1926bbcc55f2`. R4.1 updates `index.html`, `css/cinematic/story.css`, `js/cinematic/story.js`, `js/cinematic/media.js` and all six documents listed below. It adds `assets/cinematic/objects/lamp.webp`, `lamp-compact.webp`, `headphones.webp` and `headphones-compact.webp` in the same folder. The remaining ten R4 paths are byte-identical. Cumulative state is 10 modified and 14 untracked. See external `delta.json` for the R4 comparison and `file-manifest.json` for all 24 paths. No staging, commits, PR changes or deployment. Both new illustrations and the existing student story await approval.
+
+## Historical R4 checkpoint
+
+**Local implementation for owner review.** Sequences 10–12 are in the [tracker](REFERENCE-SEQUENCES.md). No work on 13–17. The isolated worktree began clean at `be624cfd8da5910c243dbf19504f1926bbcc55f2` on `feat/campusstay-cinematic-redesign`. Main stays on 59673f2. The 3.80-second opening and hero media remain unchanged. Files are unstaged. No commit, push, PR edit or deployment.
+
+- **The first unpack** pairs student copy with an illustrated desk. The bag, notebook and key then move around a sunrise window. The background resolves to the existing campus search surface in either theme. [Design](DESIGN-SYSTEM.md) · [Lifecycle](MOTION-ARCHITECTURE.md) · [Asset register](ASSET-MANIFEST.md).
+- **Verification** covers the eight requested sizes, 1,506 recorded positions, both directions, theme and motion choices, input, restoration, failures and intercepted product suites. The original R3 harness assumes eight triggers. Its inventory failures and the separate ten-trigger run are both recorded in [test results](REGRESSION-TESTS.md).
+- **Owner review** is pending for the student story, AI illustrations, original window and motion. The external CampusStay-R4 folder contains `Phase-R4.html`, both MP4s, sheets and measurements. The local preview starts at [review.html](http://127.0.0.1:8144/review.html). Use the external `start.ps1` if it has stopped. Hero footage, rights and prior release constraints remain outstanding.
+
+### R4 file manifest
+
+| State | Paths |
+|---|---|
+| Modified | `index.html`, `css/cinematic/components.css`, `js/cinematic/media.js`, `js/cinematic/motion.js` |
+| Modified under docs/cinematic/ | `ASSET-MANIFEST.md`, `DESIGN-SYSTEM.md`, `MOTION-ARCHITECTURE.md`, `PROGRESS.md`, `REFERENCE-SEQUENCES.md`, `REGRESSION-TESTS.md` |
+| New | `css/cinematic/story.css`, `js/cinematic/story.js` |
+| New under assets/cinematic/editorial/ | `unpack.webp`, `unpack-compact.webp` |
+| New under assets/cinematic/objects/ | `bag.webp`, `bag-compact.webp`, `book.webp`, `book-compact.webp`, `key.webp`, `key-compact.webp` |
+
+## Historical R3 checkpoint
 
 **Implemented locally for review.** The [tracker](REFERENCE-SEQUENCES.md) records 06–09 as implemented, 05 awaiting film and 10–17 pending. The accepted R2.1 opening remains 3.80 s. Production remains blocked.
 

@@ -1,4 +1,89 @@
-# R3 editorial verification
+# R4.1 · Five-object verification
+
+External evidence in CampusStay-R4.1. The interactive report and side-by-side recordings pair each R4 frame on the left with R4.1 on the right. Local headless Chrome 159 used the R0 library cache, synthetic users, intercepted SDK requests and loopback preview. No production runtime or hosted services.
+
+| Check | Result | Evidence |
+|---|---|---|
+| R1 and R2 | PASS 22/22 and 31/31 | `R1-checks/regression.json`, `tests.json` |
+| R2.1 | PASS six focus checks, 15 sizes × 457 positions, 114 layout checkpoints, two 136-frame opening captures, contrast sampling | `focus.json`, `motion.json`, `geometry.json`, `contrast.json` |
+| R3 | PASS 28/28 on the accepted baseline and 28/28 with the R4 trigger inventory on R4.1 | `baseline-r3/editorial-results.json`, `editorial-r4-results.json`. The ten trigger IDs are unchanged. Only lamp and headphones were added to the image allowlist. |
+| Filters, history, product and authentication | PASS four mixed filters, eight mobile Back cycles and both intercepted app suites | `typed.json`, `repeat.json`, `browser-flows.log`, `auth-runtime.log`, `preview-check.json` |
+| Visual checkpoints | PASS 1,280 animated and 32 reduced views at the eight R4 sizes | `r4-checkpoints.json` and `responsive/`. Six story images with five distinct object IDs. |
+| Resilience | PASS 24/24 | `edges.json`. The 20 R4 cases use the new counts. Four extra cases fail one new image at a time on desktop and phone. Delayed loading of all six, missing scripts, resize, orientation, direction changes, repeated cycles, touch, wheel, keyboard, Back, Forward and persisted returns passed. |
+| Geometry | PASS 301 offsets in both directions at 13 sizes | `dense.json`. All eight R4 sizes plus 844 × 390, 800 × 360, 1024 × 1024, 900 × 1100 and 320 × 560. |
+| FAIL | No outstanding failure in these runs | Initial tests found the backpack approaching the lamp and the phone key approaching the headphones. Revised offsets, height caps and arc directions separate them. |
+| BLOCKED | Remote decorative auth artwork excluded by offline policy. Owner art approval and hero film pending. | No release decision. |
+| UNTESTED | Physical devices, other engines, screen reader speech, real services and final footage. | Browser timings below reflect this machine. |
+
+The dense pass compares the same rounded scroll offsets, including full transforms, scale, rotation, opacity, bounds, text ranges and surface. Zero reverse mismatches. For opacity above .001, minimum box separation was 4.30 CSS px between objects and 37.97 px from text. No object box touched the visible window paths sampled at one SVG unit with a 1 px margin. Fully composed objects cleared the stage from 45–59%. The earliest measured edge crossing was about 61% during exit. No horizontal overflow or surface seam. Calculated minimum large-text contrast was 4.25 to 1 during the light blend and 8.96 to 1 across dark checkpoints.
+
+Both 25.10 s H.264 recordings contain 753 decoded frames at 30 fps with the return starting at 14.93 s. All 1,506 frame positions matched R4 scroll offsets and passed geometry checks. Inspected selected frames, both 24-frame contact sheets and paired views visually. Stage-relative forward distance includes the part of each exit beyond the edge. The smaller key reaches the highest step over its short exit. See `continuity.json` and `comparison/metrics.json`.
+
+| Object | Distance at 1440 / 390, CSS px | Largest forward step at 1440 / 390, CSS px |
+|---|---:|---:|
+| Bag | 932 / 603 | 36.4 / 24.7 |
+| Book | 798 / 453 | 23.2 / 14.7 |
+| Key | 857 / 466 | 70.0 / 33.3 |
+| Lamp | 694 / 508 | 17.0 / 13.5 |
+| Headphones | 534 / 362 | 17.6 / 15.3 |
+
+The separate real-time probe measured 480 requestAnimationFrame intervals per size after settling. Median 16.7 ms in both phases. Desktop p95 moved from 16.8 to 17.2 ms, phone from 17.1 to 17.0 ms. R4.1 worst intervals were 17.7 and 17.6 ms. Two layouts per size, no long tasks or added layout shifts during travel. These single runs allow normal timing variation and do not predict device frame delivery. See `performance.json`.
+
+Repeat the R4 commands below using the R4.1 directory, with the preview on port 8145. Use `baseline.cjs` and `baseline-r3/editorial.cjs` for the original eight-trigger page, and `editorial-r4.cjs` for the ten-trigger page. Run `compare.cjs` after recording and checkpoint capture with the original CampusStay-R4 folder alongside it.
+
+## Historical R4 · The first unpack
+
+Local Chrome 159.0.8154.59 with intercepted services, synthetic data and loopback preview only. The separate CampusStay-R4 review directory contains the scripts, recordings, raw measurements and interactive `Phase-R4.html`. The real runtime remained excluded.
+
+| Check | Result | External evidence |
+|---|---|---|
+| R1 | PASS 22/22 | `R1-checks/regression.json` |
+| R2 | PASS 31/31 | `tests.json`, including geolocation, role menus, interruption, video failures and missing libraries |
+| R2.1 | PASS 6 focus checks, 457 motion positions at each of 15 sizes, 114 layout positions, two 136-frame opening captures, sampled hero contrast | `focus.json`, `motion.json`, `geometry.json`, `contrast.json` |
+| Application and auth | PASS | `browser-flows.log`, `auth-runtime.log`, intercepted SDK, callbacks, roles, listings, enquiries and saved stays |
+| R3 original suite | PASS 28/28 on accepted R3. FAIL 21/28 on the expanded page at the eight-trigger assertion, 7 passed. | `baseline-r3/editorial-results.json` and `editorial-results.json`. The baseline fixture substituted only the four changed frontend files from be624cf. |
+| R3 with the R4 inventory | PASS 28/28 | `editorial-r4-results.json`. The separate copy checks ten triggers, exact IDs, all six original image names and permits only the corresponding story variants. Behaviour assertions retained. The original harness stays unchanged in R3. |
+| Category filtering and history | PASS 4/4 mixed filters, 8/8 phone Back cycles at y2644 | `typed.json`, `repeat.json` |
+| R4 visual positions | PASS 8 sizes in both themes, both directions | `r4-checkpoints.json`, `responsive/`, width and theme JSON files |
+| R4 failure and lifecycle | PASS 20/20 | `edges.json`, including disabled JS, individual missing libraries, failed and delayed images, preference changes, duplicate loads, resize and orientation, wheel and touch, keyboard, Back, Forward and persisted returns |
+| Interactive preview | PASS guest, student, location and filtered results | `preview-check.json` |
+| BLOCKED | Legacy remote auth decoration under offline policy. Owner publication approval and hero footage outstanding. | Existing sign-in path exercised with synthetic identities. |
+| UNTESTED | Real devices, mobile browser bars and safe areas, other engines, spoken screen reader output, production services, release packaging of cinematic assets and final film playback. | No production or deployment testing. |
+
+### Geometry and continuity
+
+Measurements cover 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768, 768 × 1024, 430 × 932, 390 × 844 and 360 × 800. For each viewport and theme, capture 40 positions forward and the same 40 backward, including both trigger ranges in 10% steps, additional exit and blend positions, the settled story and campus search. The 1,280 animated captures compare line and object rectangles, transforms, stage location, colour, opacity, page height, overflow and endpoint surface. Another 32 show the reduced layouts. Reversal compares at identical integer scroll offsets. Inspection of the pictures was sampled.
+
+`dense.json` covers 301 positions at each of those eight and five additional sizes including two short landscapes. Minimum separation between transformed object boxes above .001 opacity and the two text range boxes was 12.18 CSS px or more. No measured pair intersected. Minimum calculated large-text contrast was 4.25 to 1 for the light transition and 8.96 to 1 at the dark checkpoints. These use computed foreground and composite background colours, excluding antialiasing and decorative strokes. No horizontal overflow or end seam was measured. Keyboard focus crossed the decoration directly from Flats to the working chip. Chrome reported persisted pageshow and restored y6015 and y4650 with identical object geometry. Search returned at y7727 and y5986.
+
+The first samples exposed a sibling selector resizing the wrong heading and a brief portrait notebook intersection. The search rule now targets the chip section and the notebook starts lower. A queued Lenis velocity reset could reapply classes during teardown. Stopping before destruction settled that state. On missing media, hidden boxes could look like coincident points. The final fallback reverts the entire story context and the failure test checks the stationary drawing, readable copy, remaining eight triggers and working chip. History checks wait for navigation commit and verify restored content because cached pages can skip load. Wheel tests let smooth travel settle before jumping to an exact position.
+
+### Recording and performance
+
+Both `CampusStay-R4-1440.mp4` and `CampusStay-R4-390.mp4` are controlled browser captures of 753 frames at 30 fps, 25.10 s each. Reverse travel starts at 14.93 s. FFprobe checked H.264 metadata. FFmpeg decoded all frames. `R4-contact-1440.jpg` and `R4-contact-390.jpg` each sample 24 timestamps. The two `recording-*.json` files log all 1,506 positions and `continuity.json` summarizes geometry and pixel changes. No geometry failures or new layout shifts during capture. Stage-relative centre distance during forward travel above .001 opacity includes travel beyond the viewport.
+
+| Width | Bag / book / key distance, CSS px | Peak step by object, px | Minimum type clearance, px |
+|---|---|---|---:|
+| 1440 | 1113 / 883 / 746 | 30.36 / 21.34 / 17.81 | 21.35 |
+| 390 | 601 / 474 / 277 | 18.71 / 13.65 / 7.22 | 74.35 |
+
+`performance.json` separately times 480 real requestAnimationFrame intervals per size in headless Chrome after settling. Median 16.7 ms on both. At 1440 the 95th percentile was 16.8 ms and worst 33.3 ms. At 390 these were 17.1 and 17.6 ms. Two layout events per run, no observed long tasks or additional layout-shift entries during travel. These timings exclude startup. Encoded playback rate and browser callback timing do not establish hardware frame delivery.
+
+### Reproduce externally
+
+Use the R3 prerequisites below, the isolated worktree and a fresh copy of the R4 evidence folder with the R0 SDK and library cache. Run the prior suites with `editorial.cjs` and the separate `editorial-r4.cjs` inventory check. The R4 server uses 127.0.0.1 port 8144. After the opening checks run the following from the worktree. Keep performance measurement separate from capture.
+
+```powershell
+node "$evidence/checkpoints.cjs"
+node "$evidence/dense.cjs"
+node "$evidence/edges.cjs"
+node "$evidence/record.cjs"
+node "$evidence/continuity.cjs"
+node "$evidence/performance.cjs"
+git diff --check
+```
+
+## Historical R3 editorial verification
 
 **PASS for the local Chrome scope.** All review traffic used offline fixtures or the loopback review server. The SDK tests intercepted every request. No production runtime, remote SQL, real identity, deployment or hosted Supabase call.
 

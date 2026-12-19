@@ -1,4 +1,4 @@
-# R3 motion lifecycle
+# R4.1 motion lifecycle
 
 | Owner | Homepage responsibility |
 |---|---|
@@ -9,7 +9,41 @@
 | `js/cinematic/media.js` | Poster binding, source selection and video playback. CSS owns the film crossfade. |
 | `js/cinematic/opening.js` | A first-paint gate and the single `campus-arrival` timeline, under the coordinator’s abort signal. |
 | `js/cinematic/editorial.js` | Seven scrubbed triggers inside the coordinator context. One word colour track, one frame variable, one heading transform and four image transforms. |
+| `js/cinematic/story.js` | Two scoped triggers for the room entrance and reversible objects, illustration and surface blend. |
 | `js/cinematic/motion.js` | One session with a reversible hero exit, root sentinel, GSAP context, registration, optional Lenis and refresh lifecycle. CSS owns control and category transitions. |
+
+## R4.1 · Five independent paths
+
+The same `unpack-journey` trigger and `motion.js` session drive all five cutouts. The table replaces the three original R4 paths. No new controller, animated filter, persistent layer hints or ticker. The original room entrance, 900px perspective, track height, surface equations and teardown still apply. The window now develops at 39–68%, overlapping the first two departures. Colour starts at 74%. The last object clears at 95%.
+
+| Object | Arrival | Departure | GSAP ease | Wide exit Δx, Δy | Portrait exit Δx, Δy | Scale gain |
+|---|---|---|---|---|---|---:|
+| Backpack | 10–41% | 59–81% | power1.inOut | −42, −34 | −42, −46 | 1.12 |
+| Headphones | 14–47% | 62–86% | power1.out | −16, −30 | +21, −28 | .43 |
+| Notebook | 17–50% | 65–89% | sine.inOut | +33, −31 | −28, +37 | .75 |
+| Lamp | 23–54% | 69–95% | sine.out | −23, +43 | +31, +44 | .86 |
+| Key | 34–52% | 78–93% | power2.inOut | +36, +21 | +9, −34 | 1.05 |
+
+Each route in `story.js` contains three x/y pairs in vw and svh. They set starting offsets, ending offsets and curvature relative to the resting CSS centre. The controller resolves each easing once. It evaluates the departure with the ease reversed. The bend uses 4t(1 − t) on each leg, with a smaller scroll-dependent drift throughout. Each object has its own yaw, roll and scale. Opacity rises through the first 56% of its arrival and falls over the last 38% of its departure. Orientation selects the appropriate route. No pose depends on a previous frame.
+
+## Historical R4 · One room, two scroll ranges
+
+`js/cinematic/story.js` mounts in a nested GSAP context inside the same `motion.js` session. The existing eight triggers keep their owners. Two additional triggers read the document scroll position. No new ticker, scroll listener, smoothing instance, library or GSAP pin. CSS sticky is local to the window. The journey occupies 245svh on wide fine pointers or 196svh through 48rem and on coarse pointers. Its 100svh stage therefore holds for 145 or 96svh. After release, the drawing and words leave with normal document flow while campus search enters.
+
+- `unpack-room` scrubs the room from top at 92% to top at 8% of the viewport. The headline rises 24% of its height, the portrait rises 8%, its image settles from 1.16 scale, and the note rises 18% with a small offset.
+- `unpack-journey` starts when the track top reaches 85% of the viewport. It ends when the bottom reaches one measured stage height from the top. Refresh measures this endpoint again. Updates and refreshes call the same pose function. Each phase is a clamped sine in-out of normalized progress. The title rises and scales into place over 10–39%. The window grows and appears at 31–63%, then expands another 12% and softens from 67% to release. The central letters stay intact.
+
+| Object | Start | Departure → end | Wide exit x, y | Portrait exit x, y | Extra scale at exit |
+|---|---:|---:|---|---|---:|
+| Bag | 8% | 57–82% | −47vw, +22svh | −42vw, −49svh | 1.05 |
+| Notebook | 17% | 62–89% | +35vw, −28svh | +34vw, +38svh | .84 |
+| Key | 24% | 68–96% | +33vw, +19svh | +28vw, −19svh | .68 |
+
+Offsets are relative to each CSS centre, with a smaller continuous drift. Approach lasts 31 percentage points. Opacity rises over the first 16 and falls over the final 10. Each transform combines translation, 900px perspective, yaw, roll and scale. The centre, angle and size remain CSS decisions. No accumulated deltas, direction flags, delayed playback or random motion.
+
+From 74–100% the eased light fraction L reduces the ink layer to 1 − L above the inherited surface. The large lettering changes polarity at L = .45. Italic colour returns to the main text colour across the middle luminances. Dark preference uses olive at 2.4 × L × (1 − L) opacity over ink. At either endpoint that contribution is zero. No storage writes, global theme changes or layers above search.
+
+The coordinator groups image load and error, font, resize and orientation refreshes. A failed story image reverts just the nested context to the static scene for that session. A missing media registry, missing animation stack or reduced motion also leaves static content. The session abort removes the scoped listeners, stops local Lenis before destruction to settle its queued velocity reset, then reverts the GSAP contexts. Cleanup removes the custom properties, inline transforms, opacity and state classes. The existing pageshow path rebuilds from the restored position. See [measurements](REGRESSION-TESTS.md).
 
 ## R3 ownership and refresh
 

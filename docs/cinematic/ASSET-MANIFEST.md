@@ -1,6 +1,6 @@
 # Media ownership and replacement
 
-The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film`, `data-editorial-image` and `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
+The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film`, `data-editorial-image`, `data-story-image` and `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
 
 ## Active assets
 
@@ -18,6 +18,40 @@ All paths below are relative to `assets/cinematic/`. The study and four category
 | flat | categories/flat.webp | 619 × 619 | 95526 | Lazy, centred |
 
 The decorative hero has empty alt text. Category descriptions identify the work as illustration. If a photo fails the independent frame and text remain. The hero uses an olive fallback. The brand and small control icons are original inline SVGs in `index.html`. Any future icon set can occupy `icons/`. The main-only sunset is excluded pending source and rights confirmation.
+
+## R4.1 · Two additional objects
+
+Two original text-to-image requests to the built-in OpenAI image generator on 19 December 2026 produced unbranded transparent 1086 × 1448 PNG masters. No input photographs, reference artwork or commercial branding. The olive enamel study lamp is unlit, with reflected light on the brass arm. The headphones have leather cushions, a textile panel and brass yokes. Both use the same upper-left light direction as the three retained R4 cutouts. These are **AI-generated development illustrations**. No third-party stock licence was supplied. Publication rights and owner approval remain pending.
+
+| ID | File relative to assets/cinematic/ | Pixels | Bytes |
+|---|---|---|---:|
+| lamp | objects/lamp.webp | 600 × 800 | 68646 |
+| lamp | objects/lamp-compact.webp | 320 × 427 | 26340 |
+| headphones | objects/headphones.webp | 440 × 587 | 61020 |
+| headphones | objects/headphones-compact.webp | 260 × 347 | 25408 |
+
+Sharp used quality 86, alpha quality 95 and proportional scaling. All four alpha ranges span 0–255. The two additions cost 129666 bytes wide or 51748 bytes compact. Including the R4 desk and all five objects the sets total 814570 and 296512 bytes respectively. The eight existing R4 exports are unchanged. The external R4.1 folder contains the new prompts, master identifiers and measurements in `prompts.json` and `assets.json`.
+
+Keep the IDs and replace the paired WebPs or change the stem and dimensions in the `story` entries in `js/cinematic/media.js`. Preserve transparent margins, 3:4 proportions, empty decorative alt text and the existing portrait query. Update credits and usage permissions, then rerun both motion and reduced-layout checks, including the window outline. The hero and film status are unchanged.
+
+## R4 · The first unpack
+
+All eight local WebPs below are **AI-generated development illustrations**. On 19 December 2026 the built-in OpenAI image generator produced four independent PNG masters from text alone. The scene depicts an imagined student desk in window light. The cutouts are a canvas daypack, a clothbound notebook and a brass key with a leather arch fob. These are decorative objects and an editorial scene, never an available property or an owner endorsement. No reference frames, stock or third-party artwork went into the prompts. No third-party photo licence or model release was supplied. Publication rights and the owner's image and copy approval remain **pending**. The external review folder contains the prompt set in `prompts.json` and master names and export measurements in `assets.json`.
+
+| Registry ID | File relative to assets/cinematic/ | Pixels | Bytes |
+|---|---|---|---:|
+| unpack | editorial/unpack.webp | 1122 × 1402 | 192690 |
+| unpack | editorial/unpack-compact.webp | 720 × 900 | 100278 |
+| bag | objects/bag.webp | 880 × 1173 | 282138 |
+| bag | objects/bag-compact.webp | 480 × 640 | 78228 |
+| book | objects/book.webp | 640 × 853 | 143560 |
+| book | objects/book-compact.webp | 360 × 480 | 39652 |
+| key | objects/key.webp | 520 × 607 | 66516 |
+| key | objects/key-compact.webp | 300 × 350 | 26606 |
+
+Sharp resized each master proportionally with no enlargement and encoded WebP at quality 86, alpha quality 95. The six cutout exports retain alpha from 0 to 255. The wide set is 684904 bytes and the portrait set through 48rem is 244764 bytes. Each image is lazy, low priority and selected by the shared registry. The desk uses a 50% 70% focal point. The original inline window illustration in `index.html` uses a 520 × 650 viewBox and ships with the markup. It needs design sign-off with the other art.
+
+Keep the `data-story-image` IDs stable. In `js/cinematic/media.js` the story helper takes a file stem, wide and compact dimension tuples, optional focal positions and alt text. Provide matching `.webp` and `-compact.webp` files. Preserve the transparent margins, lighting from upper left and similar aspect ratios, then retest object clearance through the entire journey. Update provenance and rights here and in the registry. Keep the visible illustration notice until the replacement and its description are approved. For the vector, edit the inline paths and retain the decorative accessibility treatment. R1 posters and the empty film sources stay unchanged.
 
 ## R3 bedroom provenance
 

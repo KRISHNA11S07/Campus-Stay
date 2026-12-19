@@ -13,14 +13,30 @@ Source is Phase R0 section 6, including the recording and live reference observa
 | 07 | First photographic expansion | 13.80–17.80 | Daylight bedroom, expanding mask and responsive crop, development illustration | Implemented · R3 |
 | 08 | Editorial gallery heading | 16.80–20.50 | Find your kind of home, rising title with static guide | Implemented · R3 |
 | 09 | Asymmetrical grid | 18.00–36.50 | Four linked categories, alternate crops, native touch previews and one-column adaptation | Implemented · R3 |
-| 10 | Founder introduction | 36.00–40.50 | Approved story and consented imagery | Pending |
-| 11 | Floating objects and depth | 41.00–45.30 | Original illustrations and motion budget | Pending |
-| 12 | Dark-to-light transition | 45.10–46.53 | Contrast through transition | Pending |
+| 10 | Founder introduction | 36.00–40.50 | The first unpack, student story and illustrated desk. Owner approval pending | Implemented · R4 |
+| 11 | Floating objects and depth | 41.00–45.30 | Five independently moving objects around a sunrise window, including lamp and headphones | Refined · R4.1 |
+| 12 | Dark-to-light transition | 45.10–46.53 | Reversible ink to paper or olive to ink, matched to campus search | Implemented · R4 |
 | 13 | Mission statement | 46.10–48.60 | Approved positioning and claims | Pending |
 | 14 | Second expanding photograph | 47.90–50.60 | Second independent crop | Pending |
 | 15 | Principles | 50.40–54.40 | Substantiated service commitments | Pending |
 | 16 | Reviews and location | 54.00–62.60 | Genuine permitted reviews and public location boundaries | Pending |
 | 17 | Oversized footer | 61.50–68.53 | Functional links, focus order and final wordmark | Pending |
+
+## R4.1 · Owner refinement
+
+Only 11 changed. The five-object arrangement preserves the R4 window and the handoff at 12. The owner requested additional depth after reviewing both recordings. The comparison captures use the same positions and timing as R4. The paths still respond to normalized scroll progress. No changes to 13–17.
+
+## R4 · Reading the reference
+
+Reviewed the R0 audit and R3 contact sheet, then sampled the original 30 fps recording in memory from 35.50 to 46.85 seconds at 11-frame spacing. These are observations of one scroll through the site. No reference frames or site assets ship with CampusStay.
+
+| Observed | CampusStay interpretation |
+|---|---|
+| Around 36–40.5 s a large left introduction leads a tall right portrait. Smaller lines rise beneath the heading as the gallery clears. | Keep the ink uninterrupted. Use a student's first unpacking as the subject, an arched desk and offset copy. |
+| Around 41–45.3 s small dim objects grow at different rates around a held line. Larger silhouettes leave through different edges. A thin window grows behind the last objects. R0 saw a stable heading top around 310px at two offsets and the composition return near y9562. | Stage the bag nearest and key farthest. Preserve space for both lines throughout. Use normalized scroll distance in either direction. |
+| The R0 crop median rises from 16 at 46.00 s to 95 at 46.20, 182 at 46.33 and 240 at 46.53. The reference briefly empties and the next typography comes in. | Retain the words and drawing during the blend. Release them into the existing search surface, with a separate dark treatment. |
+
+The recording alone does not establish reverse easing. The earlier live observations informed the direction change. CampusStay reversal was verified separately with matched offsets. Only 10–12 changed status in R4.
 
 ## R3 · Reading the reference
 

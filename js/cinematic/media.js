@@ -15,6 +15,12 @@
     desktop: photo('categories/' + name + '.webp', 619, 619)
   });
   const pending = { credit: { origin: 'Pending', rights: 'Uncleared' }, alt: '', priority: 'low' };
+  const story = (id, wide, small, alt = '', version = 'R4') => ({
+    alt, priority: 'low',
+    credit: { origin: 'Original AI-generated student still life for CampusStay ' + version, rights: generated.rights },
+    desktop: photo(id + '.webp', ...wide),
+    mobile: photo(id + '-compact.webp', ...small)
+  });
   const assets = {
     study: {
       alt: '', credit: generated, priority: 'high',
@@ -36,7 +42,13 @@
       mobile: photo('editorial/daylight-compact.webp', 864, 941, '48% 50%')
     },
     'gallery-01': { ...pending },
-    'object-01': { ...pending },
+    unpack: story('editorial/unpack', [1122, 1402, '50% 70%'], [720, 900, '50% 70%'],
+      'Illustration of an open backpack, a notebook and a room key on a sunlit desk'),
+    bag: story('objects/bag', [880, 1173], [480, 640]),
+    book: story('objects/book', [640, 853], [360, 480]),
+    key: story('objects/key', [520, 607], [300, 350]),
+    lamp: story('objects/lamp', [600, 800], [320, 427], '', 'R4.1'),
+    headphones: story('objects/headphones', [440, 587], [260, 347], '', 'R4.1'),
     opening: {
       ...pending, poster: 'study', loop: true,
       desktop: { webm: null, mp4: null, fit: 'cover', position: '63% 50%' },
@@ -250,6 +262,7 @@
     const host = document.querySelector('[data-film]');
     if (host) bindImage(host.querySelector('img'), film(host.dataset.film).poster);
     document.querySelectorAll('[data-editorial-image]').forEach(img => bindImage(img, img.dataset.editorialImage));
+    document.querySelectorAll('[data-story-image]').forEach(img => bindImage(img, img.dataset.storyImage));
     document.querySelectorAll('[data-category-image]').forEach(img => bindImage(img, img.closest('[data-category]').dataset.category));
   }
   window.CampusMedia = { bindImage, film, prepareVideo, mount };

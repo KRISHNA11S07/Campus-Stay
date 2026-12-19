@@ -1,4 +1,4 @@
-# CampusStay · R3 design system
+# CampusStay · R4.1 design system
 
 The homepage starts with a quiet study by a window. The dark left wall holds a single high-contrast heading, a location-aware form and a line of supporting copy. The bright right side carries the image. Portrait crops lift the view of the window above the copy. A custom line drawing of a sun inside an arch sits with the wordmark. The ink field continues through the statement, expanding bedroom and four category links. Live inventory keeps its existing surface and data.
 
@@ -13,6 +13,24 @@ Only `index.html` loads this stack. Scope is `.home-page[data-experience="cinema
 
 5. `editorial.css` owns statement line composition, the visible photo frame and the gallery. The existing dark tokens also cover the privacy choices in their original location. Consent stays in flow and can be managed without covering the search or gallery.
 
+### R4.1 · Five objects around the window
+
+The new composition supersedes the three-object arrangement described below. On wide screens the backpack lifts to the left foreground, leaving space for an olive study lamp below. Smaller headphones sit above the left shoulder of the arch. A terracotta book and fast-moving key balance the warm brass on the right. The original window paths and both lines of “Make it yours.” stay clear. Use the 55% frame to review all five together.
+
+In portrait the bag, smaller key and headphones occupy the upper part of the stage. The notebook moves to the lower left and the lamp to the lower right. Height caps protect the sill and fanlight on squarer tablets. The window width is limited to 85vw or 41svh, and the lettering to 16vw or 8.2svh, whichever is smaller. The same positions compose the static layout. No additional scroll distance or input handling.
+
+### R4 · The first unpack
+
+Immediately after Flats, the ink background continues into an imagined first evening near KIT Kolhapur. “Somewhere to feel at home.” sits opposite an arched still life. The inset text starts with where a student puts a bag, notebook and key. The same three objects then frame “Make it yours.” The sunrise symbol informs a new open window, with a fanlight and distant hills drawn around the words. The caption identifies the illustration. The student story and imagery need owner approval. There is no approved founder material.
+
+| Area | Wide | Narrow and portrait |
+|---|---|---|
+| Reading | Two columns in a 1.25 to 1 ratio. Instrument Serif up to 10.25rem, indented 38ch DM Sans copy and a right-hand arch. | Through 48rem the title precedes a right-aligned 83% arch, then supporting text. The heading uses 15vw. Short landscape can scroll naturally. |
+| Composition | Nearest bag to the left, notebook upper right and brass key lower right. | Portrait places the bag and smaller key above the centre, notebook below right. The three sizes are limited by both width and height. |
+| Handoff | The ink veil lifts over the existing theme surface. Type moves from paper to ink and the accent returns in rust. | The same colour mapping uses a shorter sticky interval. Dark preference lifts the ink towards olive before returning to ink. |
+
+`css/cinematic/story.css` owns the room and stage. The campus search heading rule in `components.css` identifies the section by its chips so insertion leaves its size unchanged. The artwork has no controls or hit targets. With no motion the room and one composed window remain in flow. Without images the gradient arch, text and inline drawing remain. See [motion](MOTION-ARCHITECTURE.md) and [review evidence](REGRESSION-TESTS.md).
+
 ### R3 · A room in daylight
 
 “Every new beginning deserves a place to call home.” is a single paragraph. Nine inline words and two authored breaks form a three-line staircase. Regular Instrument Serif gives way to italic on the last line. Text starts at 10.4vw with bounds on wide screens. On narrow screens it uses 11.5vw with shorter indents. No split or duplicate accessible text is generated. Ink behind the statement gives the starting grey-brown `#968F7B` a calculated contrast of 5.89 to 1 and the final paper 17.81 to 1. The apricot accent measures 9.75 to 1.
@@ -26,7 +44,7 @@ The top corners of the bedroom echo the softer geometry of the opening. The mask
 | Hostels | Tracks 2–6, square | 82% wide, 8:9 |
 | Flats | Tracks 7–12, 7:6, lowered 8vw | Full column, 5:4 |
 
-Tablet portrait and phone use one column, nearer spacing, a heading above its guide and no row offsets. The gallery keeps four real anchors in visual and keyboard order. Hover and visible focus expose an ink caption. A first touch previews, a second opens. The hint appears on coarse pointers. Link targets and labels remain available without images, scripts or motion. After Flats, the existing campus search resumes with ordinary section spacing. No colour transition or new subsequent scene runs.
+Tablet portrait and phone use one column, nearer spacing, a heading above its guide and no row offsets. The gallery keeps four real anchors in visual and keyboard order. Hover and visible focus expose an ink caption. A first touch previews, a second opens. The hint appears on coarse pointers. Link targets and labels remain available without images, scripts or motion. R4 follows Flats with the student story before campus search.
 
 ### Opening and hero
 

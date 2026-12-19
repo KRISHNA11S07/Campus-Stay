@@ -164,7 +164,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--s3);
   }
-  #explore + section h2 { font-size: var(--mark); }
+  section:has(#college-chips) h2 { font-size: var(--mark); }
   .step, .dash-card, .listing-card { border-top: 1px solid var(--line); padding-block: var(--s3); }
   .step .num { color: var(--accent); margin-bottom: var(--s3); }
   .step .num::before { content: "0"; }
