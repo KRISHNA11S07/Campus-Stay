@@ -382,7 +382,7 @@
     .chapter h2 { font-size: 14vw; }
     .chapter p { max-width: 32ch; }
   }
-  @media (max-width: 37rem) {
+  @media (width < 35rem), (max-width: 37rem) and (height > 28rem) {
     .footer-links {
       grid-template-columns: 2fr 3fr;
       column-gap: var(--s2);
@@ -390,6 +390,8 @@
       div:last-child { grid-column: 1 / -1; }
       div:last-child ul { display: flex; gap: 0 var(--s3); flex-wrap: wrap; }
     }
+  }
+  @media (max-width: 37rem) {
     footer { padding-top: var(--s4); }
     .search-return { padding-bottom: var(--s4); }
     .cta-band h2 { font-size: 12vw; }
@@ -405,7 +407,7 @@
     }
     .signature { margin-block: .75rem; padding-block: .35rem; }
   }
-  @media (max-height: 28rem) and (min-width: 40rem) {
+  @media (max-height: 28rem) and (min-width: 35rem) {
     .footer-links {
       grid-template-columns: 1fr 1.4fr 1.3fr;
       a { font-size: .9rem; padding-block: .2em; }

@@ -1,3 +1,12 @@
+# Current motion notes · R5.2 and R6
+
+These details supersede the earlier opening and object timing tables below. The owner-approved R5.2 implementation is the source for the R6 audit.
+
+- The sunrise settles at 2.23 s. Campus and the outgoing italic separate from 1.02 and 1.04 s. Campus lands by 2.92 s. The outgoing italic fades by 2.94 s and the navbar italic finishes by 3.18 s. The doorway opens at 1.42 s around 54% of the wide frame or 50% in portrait and reaches full bleed at 3.23 s. Controls unlock at 3.36 s and the one-shot timeline ends at 3.80 s.
+- `motion.js` draws the pointer only for eligible fine pointers. Its GSAP ticker callback stops at rest and on dismissal. Text inputs, reduced motion and touch keep native behaviour.
+- `unpack-journey` introduces the bag, book, key, lamp and headphones at 20.7%, 28.2%, 37%, 46% and 55%. The bag and book deliberately cross beneath the title during approach. The isolated difference blend and fallback shadow protect the letters. The window grows at 39–68% and the surface changes at 74–100%. The last exit ends at 96.9%.
+- R6 preserves these timings. On short screens the poster scrim protects the small location and supporting lines. In short landscape layouts at least 35rem wide the three link columns keep the footer navigation in view.
+
 # R5.1 motion lifecycle
 
 | Owner | Homepage responsibility |

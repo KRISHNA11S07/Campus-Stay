@@ -159,6 +159,16 @@
       background: linear-gradient(180deg, var(--film-wash) 12%, var(--veil) 24%, var(--ink-wash) 40%, var(--film-wash));
     }
   }
+  /* On short screens the window sits behind the small location line and lead. */
+  @media (max-width: 48rem) and (max-height: 44rem) {
+    .hero-aperture::after {
+      --veil: rgb(14 18 1 / 49%);
+      --reading-shade: rgb(14 18 1 / 60%);
+    }
+  }
+  @media (48rem < width <= 74rem) and (max-height: 32rem) {
+    .hero-aperture::after { --reading-shade: var(--shade); }
+  }
   @media (max-width: 37rem) {
     .film-toggle { width: 44px; justify-content: center; }
     .film-toggle span { display: none; }

@@ -1,3 +1,13 @@
+# CampusStay cinematic redesign · R6 quality review
+
+The published R5.2 checkpoint is `ad2af6d1a1a770b408787f9524a5908945050c63`. All 21 files matched the external R5.2 manifest. The older R5.1 and earlier notes below describe their own checkpoints.
+
+R6 rejects spaces-only college searches, protects small text over the poster on short screens, applies the compact landscape footer from 35rem, and preloads one matching study poster. If replacing the poster, keep the two exclusive media conditions in `index.html` aligned with `js/cinematic/media.js`. No new artwork, dependency, motion timing or production configuration change.
+
+[Local R6 report](http://127.0.0.1:8166/proof/) · [Synthetic preview](http://127.0.0.1:8166/review.html) · [Prior test records](REGRESSION-TESTS.md). The external CampusStay-R6 directory contains the launcher, audit scripts and evidence. Chrome and Edge passed the measured layout and reversal matrix. The first-visit LCP target is still open. The owner wizard uses manual or device coordinates. The unused map module and three associated selectors in the R0 notes are absent from the active wizard at the pre-cinematic baseline too.
+
+Owner review is required before further work. Final footage and publication rights, physical hardware, Firefox, WebKit, Safari, assistive speech, hosted access controls, recovery, backend health and deployment packaging remain separate release checks.
+
 # CampusStay cinematic redesign · R5.1
 
 **Ready for owner visual review.** Sequences 13–17 are implemented in the isolated worktree. The [register](REFERENCE-SEQUENCES.md) now covers all 17. The opening remains 3.80 seconds and sequence 05 still awaits final film. This is a local review checkpoint. No staging, commit, push, PR update, deployment or R6 work.

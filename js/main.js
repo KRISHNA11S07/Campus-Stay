@@ -717,6 +717,7 @@ const CS = {
   findCollege(q) {
     if (!q || typeof COLLEGES === "undefined") return null;
     q = q.trim().toLowerCase();
+    if (!q) return null;
     return (
       COLLEGES.find((c) => c.name.toLowerCase() === q) ||
       COLLEGES.find((c) => c.name.toLowerCase().includes(q) || q.includes(c.id))
