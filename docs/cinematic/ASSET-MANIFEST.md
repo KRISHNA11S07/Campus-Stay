@@ -1,6 +1,8 @@
 # Media ownership and replacement
 
-The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film`, `data-editorial-image`, `data-story-image` and `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
+**R5.1** reuses all four guide icons, the fonts and the media inventory from R5. The artwork and registry match the external R5 checkpoint byte for byte. Synthetic listing images exist only in the offline test harness. Owner approval and replacement requirements below still apply.
+
+The private catalogue in `js/cinematic/media.js` is the authority for editorial media. `CampusMedia` exposes image binding, film metadata, video preparation and a session-scoped player. Homepage DOM uses `data-film`, `data-editorial-image`, `data-story-image`, `data-finale-image` and `data-category` identifiers. Motion code contains no media paths. Photos used in property results continue to come from the existing listing and signed Storage path. Never fill a missing listing image with an illustration.
 
 ## Active assets
 
@@ -18,6 +20,21 @@ All paths below are relative to `assets/cinematic/`. The study and four category
 | flat | categories/flat.webp | 619 × 619 | 95526 | Lazy, centred |
 
 The decorative hero has empty alt text. Category descriptions identify the work as illustration. If a photo fails the independent frame and text remain. The hero uses an olive fallback. The brand and small control icons are original inline SVGs in `index.html`. Any future icon set can occupy `icons/`. The main-only sunset is excluded pending source and rights confirmation.
+
+## R5 · Morning light and neighbourhood
+
+The built-in OpenAI image generator made two original masters from text alone on 20 December 2026. Both are **AI-generated development illustrations**. The reading room is an imagined shared space with an open paperback on a green armchair, not a listing. The bicycle lane is an impression of residential Kolhapur. It does not depict a documented street, a campus building or an offered address. No people, reference artwork, rental photographs, map tiles or institutional branding were supplied. The external review directory contains the exact prompts in `prompts.json`, master identifiers and output hashes in `assets.json` and Sharp export settings in `export.cjs`.
+
+| ID | WebP under assets/cinematic/editorial/ | Intrinsic pixels | Bytes | Focal point |
+|---|---|---|---:|---|
+| reading | reading.webp | 1672 × 941 | 245652 | 49% 52% |
+| reading | reading-compact.webp | 824 × 941 | 131244 | 50% 51% |
+| lane | lane.webp | 1040 × 1300 | 379870 | 50% 64% |
+| lane | lane-compact.webp | 680 × 850 | 194642 | 44% 68% |
+
+Sharp exports the full reading room and a crop from x409, y0 at quality 85. The 1122 × 1402 lane master scales to two widths at quality 80. Stable wide and compact pairs cost 625522 and 325886 bytes respectively. The four original single-stroke drawings in `#how` are inline vector artwork. The footer reuses the CampusStay arch with an optically lighter stroke and the existing licensed Instrument Serif faces. Neither requires another request.
+
+**Before publication** obtain owner approval for the new images, captions, illustrations, brand rendering and copy, confirm usage rights and keep evidence of any licences and releases. No stock licence or endorsement is implied. To replace, keep `data-finale-image="reading"` and `"lane"`, update the two catalogue entries with the actual filenames, pixel dimensions, focal percentages, alt descriptions, origin and rights. The compact query is portrait at up to 48rem. Both variants are lazy and low priority. Keep the book near the centre and the bicycle below the arch or retune the focal points. Test coverage in landscape, portrait, both scroll directions and reduced motion. Reserve the CSS frame and retain accurate caption and alternative text. Never substitute these for unavailable inventory photos. Final hero footage remains pending.
 
 ## R4.1 · Two additional objects
 

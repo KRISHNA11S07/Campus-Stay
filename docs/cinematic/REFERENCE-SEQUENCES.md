@@ -16,11 +16,25 @@ Source is Phase R0 section 6, including the recording and live reference observa
 | 10 | Founder introduction | 36.00–40.50 | The first unpack, student story and illustrated desk. Owner approval pending | Implemented · R4 |
 | 11 | Floating objects and depth | 41.00–45.30 | Five independently moving objects around a sunrise window, including lamp and headphones | Refined · R4.1 |
 | 12 | Dark-to-light transition | 45.10–46.53 | Reversible ink to paper or olive to ink, matched to campus search | Implemented · R4 |
-| 13 | Mission statement | 46.10–48.60 | Approved positioning and claims | Pending |
-| 14 | Second expanding photograph | 47.90–50.60 | Second independent crop | Pending |
-| 15 | Principles | 50.40–54.40 | Substantiated service commitments | Pending |
-| 16 | Reviews and location | 54.00–62.60 | Genuine permitted reviews and public location boundaries | Pending |
-| 17 | Oversized footer | 61.50–68.53 | Functional links, focus order and final wordmark | Pending |
+| 13 | Mission statement | 46.10–48.60 | More room for your next chapter, after campus search | Implemented · R5 |
+| 14 | Second expanding photograph | 47.90–50.60 | Shared reading room, responsive illustrative crops | Implemented · R5 |
+| 15 | Principles | 50.40–54.40 | Four numbered panels with staggered original icons and reversible emphasis | Refined · R5.1 |
+| 16 | Reviews and location | 54.00–62.60 | KIT, moderation terms and honest empty state. No approved homepage reviews | Implemented · R5 |
+| 17 | Oversized footer | 61.50–68.53 | Navigation, sunrise arch and fitted wordmark | Implemented · R5 |
+
+## R5 · From the light transition to the last frame
+
+Reviewed the R0 audit and both R4.1 contact sheets. Inspected the original 1920 × 1086 recording locally from frame 1383 at 46.10 s through frame 2055 at 68.50 s, displayed until 68.533 s. Used a 1896 × 984 crop below the toolbar, one-second samples, the last frame and 20 selected frames at tighter intervals around the changes. No reference pixels ship with the project.
+
+| Sequence | Sampled observations and measurements | Interpretation and original direction |
+|---|---|---|
+| 13 | At 46.10 s an offset statement is already present on the dark field. By 47.10 s the upper words have much more contrast than the tail. By 48.10 s a photograph is visible below. R0 measured median luma 95 → 240 from 46.20 to 46.53 s. | Progressive emphasis looks tied to travel. The CampusStay version retains the campus handoff, then uses two offset serif lines and readable colours in both themes. |
+| 14 | Around 48.27–48.97 s a desk crop expands, losing its upper rounding. R0 measured approximately 992 × 565 at y11664 and 1265 × 720 near y12210. Its return shrank to about 745 px wide. | The visible opening appears faster than the inner crop. Use separate tracks over an original shared reading space. |
+| 15 | At 51.10 s the coloured panels are staggered. At 52.10 s the upper edges are nearly level and at 53.10 s the next section has substantial open space. | The exact delay and opacity curve are unknown. Below the heading, the four panels rise in order with the icons reaching rest just before the text. No pin or additional scrolling track. |
+| 16 | Between 55.10 and 57.10 s a moving review band gives way to centred metrics. The location headline and a rounded building crop enter around 59.10 s, with text and image balanced by 61.10 s. | No approved review set is available. Use KIT scope, a lane illustration, a moderation explanation and a route to real listings. |
+| 17 | At 62.10 s the coloured footer is entering. By 64.10 s grouped links and legal text hold position. Oversized letters move sideways between then and frame 2055. | A full ticker cycle and its reverse cannot be measured from this clip. A single intact sunrise and wordmark settle between rules at maximum scroll. |
+
+R0 live measurements supplement the recorded observations. Easing, travel, stagger and scale are CampusStay choices in [motion architecture](MOTION-ARCHITECTURE.md). Recorded times reflect a particular scroll session.
 
 ## R4.1 · Owner refinement
 

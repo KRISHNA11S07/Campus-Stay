@@ -75,17 +75,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
       grid.innerHTML = `
         <div class="empty-state-card">
-          <p>No approved stays are currently available within 5 km of KIT.</p>
-          <p>New verified properties around campus are added regularly. Check back soon or explore all listings.</p>
-          <a href="listings.html" class="btn btn-primary btn-sm">Explore All Stays →</a>
+          <div>
+            <p>No approved stays to show yet.</p>
+            <p>Check back later for new listings near campus.</p>
+          </div>
+          <a href="listings.html" class="btn btn-primary btn-sm">Explore all stays →</a>
         </div>`;
     }
   } catch (err) {
     console.warn('[CampusStay] Featured listings load failed:', err?.message || err);
     grid.innerHTML = `
       <div class="empty-state-card">
-        <p>Listings could not be loaded. Refresh to retry.</p>
-        <p>Unable to connect to the properties directory. Check your connection.</p>
+        <div>
+          <p>Listings could not be loaded.</p>
+          <p>Check your connection and refresh to try again.</p>
+        </div>
         <button type="button" class="btn btn-primary btn-sm" onclick="location.reload()">Refresh Page</button>
       </div>`;
   }

@@ -10,6 +10,64 @@
   let session;
   let registered = false;
 
+  // Keep the real pointer hot spot. Only the painted dot eases towards it.
+  function mountPointer(gsap, signal) {
+    const eligible = matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
+    if (!eligible.matches || !CSS.supports('mix-blend-mode', 'difference')) return;
+    const dot = document.createElement('div');
+    dot.className = 'campus-pointer';
+    dot.setAttribute('aria-hidden', 'true');
+    root.append(dot);
+    let x, y, tx, ty, running = false;
+    function stopTick() {
+      if (running) gsap.ticker.remove(draw);
+      running = false;
+    }
+    function hide() {
+      stopTick();
+      root.classList.remove('has-pointer');
+      x = y = undefined;
+    }
+    function draw(_, dt) {
+      const fraction = 1 - Math.exp(-dt / 13);
+      x += (tx - x) * fraction;
+      y += (ty - y) * fraction;
+      if (Math.abs(tx - x) + Math.abs(ty - y) < .2) {
+        x = tx;
+        y = ty;
+        stopTick();
+      }
+      dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+    }
+    function point(event) {
+      const target = event.target;
+      if (event.pointerType !== 'mouse' || !eligible.matches || target.isContentEditable ||
+          target.closest('input, textarea, select, [contenteditable], :disabled')) return hide();
+      dot.classList.toggle('over-action', !!target.closest('a[href], button, summary, [role="button"]'));
+      tx = event.clientX;
+      ty = event.clientY;
+      if (x === undefined) {
+        x = tx;
+        y = ty;
+        draw(0, 0);
+        root.classList.add('has-pointer');
+      } else if (!running) {
+        running = true;
+        gsap.ticker.add(draw);
+      }
+    }
+    for (const name of ['pointerover', 'pointermove']) {
+      document.addEventListener(name, point, { passive: true, signal });
+    }
+    document.addEventListener('pointerout', e => { if (!e.relatedTarget) hide(); }, { signal });
+    document.addEventListener('pointercancel', hide, { signal });
+    document.addEventListener('visibilitychange', hide, { signal });
+    document.addEventListener('keydown', hide, { signal });
+    window.addEventListener('blur', hide, { signal });
+    eligible.addEventListener('change', hide, { signal });
+    signal.addEventListener('abort', () => { hide(); dot.remove(); }, { once: true });
+  }
+
   function stop() {
     session?.abort();
     window.CampusOpening?.finish();
@@ -76,6 +134,7 @@
         const clearEditorial = window.CampusEditorial?.mount(root, gsap);
         // Keep the story independently reversible if its illustrations fail.
         story = gsap.context(() => window.CampusStory?.mount(root, gsap, ScrollTrigger), root);
+        window.CampusFinale?.mount(root, gsap);
         return () => {
           clearEditorial?.();
           light(1);
@@ -83,6 +142,7 @@
           copy(0);
         };
       }, root);
+      if (!coarse.matches) mountPointer(gsap, signal);
       window.CampusOpening?.play(gsap, signal);
       window.CampusMedia?.mount(hero, signal);
       if (!coarse.matches && Lenis && !CS.lenis) {

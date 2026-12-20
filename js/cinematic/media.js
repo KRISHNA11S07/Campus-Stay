@@ -42,6 +42,20 @@
       mobile: photo('editorial/daylight-compact.webp', 864, 941, '48% 50%')
     },
     'gallery-01': { ...pending },
+    reading: {
+      alt: 'Illustration of an open book on a green armchair in a sunlit shared living room',
+      credit: { origin: 'Original AI-generated reading room for CampusStay R5', rights: generated.rights },
+      priority: 'low',
+      desktop: photo('editorial/reading.webp', 1672, 941, '49% 52%'),
+      mobile: photo('editorial/reading-compact.webp', 824, 941, '50% 51%')
+    },
+    lane: {
+      alt: 'Illustration of a bicycle under flowering branches on a quiet residential lane',
+      credit: { origin: 'Original AI-generated neighbourhood study for CampusStay R5', rights: generated.rights },
+      priority: 'low',
+      desktop: photo('editorial/lane.webp', 1040, 1300, '50% 64%'),
+      mobile: photo('editorial/lane-compact.webp', 680, 850, '44% 68%')
+    },
     unpack: story('editorial/unpack', [1122, 1402, '50% 70%'], [720, 900, '50% 70%'],
       'Illustration of an open backpack, a notebook and a room key on a sunlit desk'),
     bag: story('objects/bag', [880, 1173], [480, 640]),
@@ -66,6 +80,10 @@
       frame.dataset.unavailable = '';
     };
     if (!variant?.file) return missing();
+    const src = base + variant.file;
+    // A persisted page already has its images. Reassigning the same URL can
+    // restart requests during restoration and tear down an otherwise intact story.
+    if (image.getAttribute('src') === src && !frame.hasAttribute('data-unavailable')) return;
     image.onerror = missing;
     image.onload = () => {
       image.hidden = false;
@@ -84,7 +102,7 @@
     image.loading = entry.priority === 'high' ? 'eager' : 'lazy';
     image.fetchPriority = entry.priority;
     image.decoding = 'async';
-    image.src = base + variant.file;
+    image.src = src;
   }
 
   // Resolve one crop at a time. Never request an unassigned asset.
@@ -262,6 +280,7 @@
     const host = document.querySelector('[data-film]');
     if (host) bindImage(host.querySelector('img'), film(host.dataset.film).poster);
     document.querySelectorAll('[data-editorial-image]').forEach(img => bindImage(img, img.dataset.editorialImage));
+    document.querySelectorAll('[data-finale-image]').forEach(img => bindImage(img, img.dataset.finaleImage));
     document.querySelectorAll('[data-story-image]').forEach(img => bindImage(img, img.dataset.storyImage));
     document.querySelectorAll('[data-category-image]').forEach(img => bindImage(img, img.closest('[data-category]').dataset.category));
   }

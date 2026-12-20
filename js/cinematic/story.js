@@ -3,33 +3,33 @@
   'use strict';
   if (window.CampusStory) return;
 
-  // Each route gives arrival and departure offsets in vw/svh from the CSS
-  // composition. The last pair bends the path between those two legs.
+  // Relative to the CSS pose, in vw and svh. Each route has an origin,
+  // a departure vector and a bend. Only the first two cross the lettering.
   const paths = {
     bag: {
-      enter: .10, settle: .41, leave: .59, end: .81, ease: 'power1.inOut',
-      turn: -11, yaw: 16, gain: 1.12, startScale: .28,
-      wide: [17, 11, -42, -34, -2, -1], tall: [8, 19, -42, -46, -2, -2]
+      enter: .207, settle: .39, leave: .595, end: .81, ease: 'sine.inOut',
+      turn: -16, yaw: 19, gain: 1.02, startScale: .37,
+      wide: [32, 14, -42, -34, 4, -1], tall: [20, 36, -42, -46, 1, 5]
     },
     book: {
-      enter: .17, settle: .50, leave: .65, end: .89, ease: 'sine.inOut',
-      turn: 9, yaw: -20, gain: .75, startScale: .26,
-      wide: [-16, 9, 33, -31, 2, -4], tall: [6, -12, -28, 37, -3, 2]
+      enter: .282, settle: .42, leave: .635, end: .885, ease: 'power1.inOut',
+      turn: 11, yaw: -20, gain: .8, startScale: .42,
+      wide: [-28, 22, 33, -31, -2, 0], tall: [31, -29, -28, 37, -1, -2]
     },
     key: {
-      enter: .34, settle: .52, leave: .78, end: .93, ease: 'power2.inOut',
-      turn: -13, yaw: 23, gain: 1.05, startScale: .32,
-      wide: [-13, -9, 36, 21, 4, -4], tall: [1, 19, 9, -34, -2, -1]
+      enter: .37, settle: .58, leave: .76, end: .945, ease: 'power2.inOut',
+      turn: -26, yaw: 27, gain: 1.23, startScale: .24,
+      wide: [-8, -13, 36, 21, 3, 1], tall: [8, 18, -4, -34, -2, -1]
     },
     lamp: {
-      enter: .23, settle: .54, leave: .69, end: .95, ease: 'sine.out',
-      turn: 8, yaw: -14, gain: .86, startScale: .21,
-      wide: [9, -13, -23, 43, -2, 4], tall: [-9, -14, 31, 44, 2, 2]
+      enter: .46, settle: .644, leave: .708, end: .969, ease: 'sine.out',
+      turn: 13, yaw: -14, gain: .94, startScale: .19,
+      wide: [6, -11, -23, 43, -2, 2], tall: [-11, -10, 31, 44, 2, 1]
     },
     headphones: {
-      enter: .14, settle: .47, leave: .62, end: .86, ease: 'power1.out',
-      turn: -8, yaw: 12, gain: .43, startScale: .4,
-      wide: [9, 12, -16, -30, 1, -2], tall: [-7, 12, 21, -28, 2, 2]
+      enter: .55, settle: .704, leave: .74, end: .91, ease: 'power1.out',
+      turn: -19, yaw: 15, gain: .72, startScale: .32,
+      wide: [2, -4, -16, -30, 0, -1], tall: [-5, -9, 28, -28, 1, -1]
     }
   };
   function mount(root, gsap, ScrollTrigger) {
@@ -77,21 +77,21 @@
         const { node, enter, settle, leave, end, turn, yaw, gain, startScale, ease } = object;
         const [x, y, dx, dy, arcX, arcY] = tall ? object.tall : object.wide;
         const approach = 1 - ease(clamp((p - enter) / (settle - enter)));
-        // Reverse the easing for the departure so the slower planes accelerate
-        // away. The small key crosses its entire exit in just 15% of the range.
         const exit = 1 - ease(clamp((end - p) / (end - leave)));
         const bend = 4 * (approach * (1 - approach) + exit * (1 - exit));
-        const drift = phase(p, enter, end) - .5;
-        const offsetX = x * approach + dx * (exit + drift * .04) + arcX * bend;
-        const offsetY = y * approach + dy * (exit + drift * .05) + arcY * bend;
-        const scale = 1 - (1 - startScale) * approach + gain * (exit + drift * .13);
-        const roll = turn * (exit - approach + drift);
-        node.style.opacity = phase(p, enter, enter + (settle - enter) * .56) *
-          (1 - phase(p, leave + (end - leave) * .62, end));
+        // Continue through the middle of the path, even at full opacity.
+        const depth = (p - settle) / (end - enter);
+        const offsetX = x * approach + dx * (exit + depth * .055) + arcX * bend;
+        const offsetY = y * approach + dy * (exit + depth * .055) + arcY * bend;
+        const scale = 1 - (1 - startScale) * approach + gain * (exit + depth * .18);
+        const roll = turn * (exit - approach + depth * .93);
+        node.style.opacity = phase(p, enter, enter + .05) * (1 - phase(p, leave + (end - leave) * .62, end));
         node.style.transform = `translate(-50%, -50%) translate(${offsetX}vw, ${offsetY}svh)
-          perspective(900px) rotateY(${yaw * (approach - exit)}deg)
+          perspective(900px) rotateY(${yaw * (approach - exit - depth)}deg)
           rotate(calc(var(--angle) + ${roll}deg)) scale(${scale})`;
       }
+      // Hold highlights down under the title, then restore full colour.
+      set('--exposure', .59 + .41 * phase(p, .34, .415));
     }
     ScrollTrigger.create({
       id: 'unpack-journey', trigger: get('.unpack-journey'), start: 'top 85%',
@@ -101,7 +101,7 @@
     return () => {
       scene.classList.remove('is-moving');
       stage.classList.remove('is-day');
-      for (const name of ['--dusk', '--glow', '--tint', '--line-opacity']) stage.style.removeProperty(name);
+      for (const name of ['--exposure', '--dusk', '--glow', '--tint', '--line-opacity']) stage.style.removeProperty(name);
       arch.style.removeProperty('transform');
       words.style.removeProperty('transform');
       for (const { node } of objects) {

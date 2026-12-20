@@ -3,6 +3,8 @@
   --ink-wash: rgb(14 18 1 / 68%);
   --film-wash: rgb(14 18 1 / 72%);
   --film-fade: 600ms;
+  .navbar .logo > span { display: inline-flex; position: relative; }
+  .navbar .logo .departing-stay { position: absolute; inset: 0 0 auto auto; }
   .navbar .logo em { margin-inline-start: .055em; }
   .hero-aperture, .hero-parallax, .hero-media, .hero-media video,
   .hero-aperture::before, .hero-aperture::after {
@@ -49,6 +51,37 @@
   .hero-aperture.has-film::after {
     opacity: 0;
     transition: opacity var(--film-fade) var(--ease);
+  }
+  .campus-pointer { display: none; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    &.has-pointer, &.has-pointer * { cursor: none; }
+    &.has-pointer :is(input, textarea, [contenteditable]) { cursor: text; }
+    &.has-pointer .campus-pointer {
+      display: block;
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 9999;
+      pointer-events: none;
+      mix-blend-mode: difference;
+      color: white;
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(var(--size, 1));
+        transition: transform 180ms ease-out, opacity 180ms ease-out;
+      }
+      &::before { width: 11px; height: 11px; background: currentColor; }
+      &::after {
+        --size: .4;
+        width: 28px;
+        height: 28px;
+        border: 1.5px solid;
+        opacity: 0;
+      }
+      &.over-action::before { --size: .55; }
+      &.over-action::after { --size: 1; opacity: .9; }
+    }
   }
   .film-toggle {
     display: inline-flex;

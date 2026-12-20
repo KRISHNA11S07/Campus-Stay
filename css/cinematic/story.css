@@ -75,7 +75,16 @@
     color: var(--apricot);
     opacity: .54;
   }
+  /* Keep the window and changing stage colour outside the blend group. */
+  .unpack-plane {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
   .unpack-words {
+    z-index: 1;
     text-align: center;
     color: var(--paper);
     font: 400 min(9.4vw, 14.5svh)/.88 var(--display);
@@ -130,6 +139,19 @@
       opacity: var(--dusk, 1);
     }
     .unpack-window { opacity: var(--line-opacity); }
+    /* Reserve clearance beside the shutter and above the moving backpack. */
+    @media (orientation: landscape) {
+      .unpack-headphones { --x: 28%; --y: 10%; }
+      .unpack-book { --x: 84%; }
+    }
+    @media (orientation: portrait) {
+      .unpack-bag { --x: 22%; --y: 16%; }
+    }
+    .unpack-words { text-shadow: 0 .015em .035em var(--ink); }
+    @supports (mix-blend-mode: difference) {
+      .unpack-words { mix-blend-mode: difference; text-shadow: none; }
+    }
+    .unpack-bag, .unpack-book { filter: brightness(var(--exposure, 1)); }
     .unpack-words em { color: color-mix(in srgb, var(--apricot) var(--tint, 100%), currentColor); }
     .unpack-stage.is-day {
       .unpack-words { color: var(--text); }

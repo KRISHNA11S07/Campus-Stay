@@ -1,4 +1,35 @@
-# CampusStay cinematic redesign · R4.1
+# CampusStay cinematic redesign · R5.1
+
+**Ready for owner visual review.** Sequences 13–17 are implemented in the isolated worktree. The [register](REFERENCE-SEQUENCES.md) now covers all 17. The opening remains 3.80 seconds and sequence 05 still awaits final film. This is a local review checkpoint. No staging, commit, push, PR update, deployment or R6 work.
+
+[Local preview](http://127.0.0.1:8156/review.html) · [Interactive report](http://127.0.0.1:8156/proof/) · [Tests and limits](REGRESSION-TESTS.md) · [Art and rights](ASSET-MANIFEST.md) · [Design](DESIGN-SYSTEM.md) · [Motion](MOTION-ARCHITECTURE.md)
+
+The external `CampusStay-R5.1` directory contains `Phase-R5.1.html`, `start.ps1`, six MP4s, decoded contact sheets, responsive comparisons, the full harness, run results, `file-manifest.json` and `manual-git.txt`. Start the local server there if needed. Choose guest for the empty inventory and student for the synthetic listing and wishlist. All product requests in tests were intercepted. The review server simulates location and exposes no production credentials.
+
+### R5.1 review
+
+The campus link now balances the transition into the mission. The four steps keep their existing order and icons. The listing section separates coverage from result status. Both dashboard links have full-card keyboard targets. The R5.1 delta covers `index.html`, `js/home.js`, `css/cinematic/components.css`, `css/cinematic/finale.css`, `js/cinematic/finale.js` and all six documents listed below. Assets, media registry and controller are unchanged from R5. No dependency changes.
+
+All 17 R5 files matched the saved hashes before editing. The external `before/` checkpoint and `before.json` preserve those contents. The original R5 recordings and failure logs remain in their own folder. [Comparison and fixture gallery](http://127.0.0.1:8156/proof/) · [Hashes and paths](http://127.0.0.1:8156/proof/file-manifest.json)
+
+### Combined R5 and R5.1 file manifest
+
+Clean starting point on `feat/campusstay-cinematic-redesign`. Local HEAD, tracking ref and remote branch all matched `c097556290c7bee2faaa4780e39ac70fd89a1f16`. Main retained `59673f2`. The R5 delta contains exactly 11 modified and 6 new files.
+
+| State | Paths |
+|---|---|
+| Modified | `index.html`, `css/cinematic/components.css`, `js/home.js`, `js/cinematic/media.js`, `js/cinematic/motion.js` |
+| Modified under docs/cinematic/ | `ASSET-MANIFEST.md`, `DESIGN-SYSTEM.md`, `MOTION-ARCHITECTURE.md`, `PROGRESS.md`, `REFERENCE-SEQUENCES.md`, `REGRESSION-TESTS.md` |
+| New | `css/cinematic/finale.css`, `js/cinematic/finale.js` |
+| New under assets/cinematic/editorial/ | `reading.webp`, `reading-compact.webp`, `lane.webp`, `lane-compact.webp` |
+
+### Before release
+
+- Owner approval remains open for copy, movement, illustrations, rights and final imagery. Obtain matched wide and portrait hero footage. Verify crops and playback on physical hardware. No testimonials or university endorsement were supplied.
+- Keep the earlier release blockers open. Address production recovery and access controls separately, verify hosting includes the asset tree, and check real accounts, live inventory, browser engines and assistive technologies in authorized environments. No excluded runtime, database policy, migration, authentication security or deployment workflow change.
+- Use the explicit path list in the external manual commands only after review. Check the staged diff before the owner commits. Keep draft PR #2 on the current branch.
+
+## Historical R4.1 checkpoint
 
 **Ready for owner review.** Sequence 11 now contains exactly five cutouts. The lamp and headphones join the three retained objects. The introduction, original SVG, theme logic, scroll length and 3.80 s opening are unchanged. No R5 work. [Preview](http://127.0.0.1:8145/review.html) · [Comparison report](http://127.0.0.1:8145/proof/) · [Evidence and limits](REGRESSION-TESTS.md). The external CampusStay-R4.1 folder also contains `Phase-R4.1.html` and `start.ps1`. R4 remains available as separate evidence.
 
@@ -107,9 +138,9 @@ See [design decisions](DESIGN-SYSTEM.md) and [motion ownership](MOTION-ARCHITECT
 
 `b1d573a` changed the hero background in both themes, added a light tablet scrim and relaxed small-screen action centering. Keep the intent of contrast and flexible actions through the new scoped hero. The legacy rules and unverified sunset file stay on main. `59673f2` records Phase 02 recovery. Its reference copy stays in external evidence. No merge or cherry-pick occurred.
 
-## Still pending
+## Historical R1 release notes
 
-- Review the opening, obtain matching permissioned wide and portrait footage and validate its crops, bandwidth, decoding and rights. Later scenes, final copy, final illustration approval and the animated footer are pending.
+- Review the opening, obtain matching permissioned wide and portrait footage and validate its crops, bandwidth, decoding and rights. R5 completes the later scenes and footer for review. Final copy and art approval remain pending.
 - Separate recovery project. Enforce an authorized read-only audit, reconcile migration and role history, review policies and legacy access, inventory media, encrypt and verify database and Storage backups separately and rehearse restoration. Confirm real identities, recovery callbacks, access boundaries, owner publication and media rendering in isolation before any release decision.
 - Separately review production configuration handling and deployment packaging. The candidate copy step includes HTML, JS and CSS while omitting these assets. The older main deployment path and documentation also have gaps. Authentication packaging tests do not establish asset coverage.
 - Separate R0 main backend health failure, possible analytics export response mismatch, live image provenance, remote map dependencies, and untested legacy paths remain open. No backend, SQL, auth security, runtime or CI edits.

@@ -1,4 +1,67 @@
-# R4.1 · Five-object verification
+# R5.1 · Refinement verification
+
+[Interactive report](http://127.0.0.1:8156/proof/) · [Preview](http://127.0.0.1:8156/review.html) · [Results](http://127.0.0.1:8156/proof/results.json)
+
+- **PASS** R1 22/22, R2 31/31, six focus checks, 15 × 457 motion positions, 114 opening samples and both opening films. R3 28/28, four filters, eight mobile Back cycles. R4.1 24/24 plus 10/10 history checks and 301 positions in each direction across 13 sizes. Both synthetic product suites passed. The R5 inventory of 15 normal triggers and existing asset stems was reused without assertion changes.
+- **PASS** R5 42/42. Geometry matched at 7,854 sampled offsets and their return positions over 13 sizes in two themes. The harness recalculates integer positions from actual section boundaries. It captured 221 responsive views. Eighteen additional R5.1 runs covered six widths, both themes, reduced motion, rapid jumps, guide colour and SVG reversal, campus href and keyboard focus. Desktop hover was checked separately. Existing tests cover resize, Back, role routes and wishlist.
+- **FAIL then PASS** The first fixture pass found the wishlist button outside the photo in 20 single-result views. Explicitly sharing the first grid cell fixed the alignment. See `initial-fixtures.json` and `fixtures.json` in the external evidence. All 88 captures passed after the fix. The full R5 functional suite also passed on repeat. The offline harness intercepted listing data and local SVGs for zero, one, three and six results, pending and rejected requests, delayed and resolved photos, missing and invalid images and long titles with 12-digit rents. Each state ran in light and dark at 1440, 768, 390 and 320 px. No public data changed.
+- **Recordings** The 30 fps comparisons match all 1,229 frame labels and directions, reach each version’s actual bottom and reverse at frame 740. The full desktop and mobile walks decode to 1,477 and 1,436 frames. Focused and full captures use the guest empty state. The first mobile comparison had a 0.65 ms duration discrepancy. Re-encoding with a 90,000-unit clock passed the exact check. The original failure remains in `sync-initial.log`. The R5.1 scroll ends are 13,086 and 10,787 px, down 643 and 202 px. Automated frame measurements and selected visual inspection are distinct. Owner approval remains pending.
+- **Performance** In 720 warmed frame intervals per size, both initial comparisons measured 16.7 ms median and 16.8 ms p95. Aggregate task time rose from the archived 0.72/0.68 s to 1.18/1.08 s. On fresh checkpoint runs, R5 measured 1.21/1.10 s and R5.1 measured 1.22/1.16 s. Repeat desktop p95 was 17.2 → 17.3 ms and phone 17.0 → 17.1 ms. No long tasks or intervals over 34 ms. The first checkpoint timing script missed a path helper. The corrected harness and initial error log are retained.
+- **BLOCKED / UNTESTED** The offline sign-in decoration is still blocked. Physical devices, other engines, assistive speech, live services, production security and final media remain unverified. Previous R5 failures are retained below and in the original evidence directory.
+
+## R5 · Original homepage finale verification
+
+Headless Chrome 159.0.8154.108, local Playwright, synthetic identities and intercepted requests. The external `CampusStay-R5` folder holds [the report](http://127.0.0.1:8155/proof/), measurements, scripts and recordings. This record covers the isolated homepage branch only.
+
+| Scope | Result | External evidence |
+|---|---|---|
+| R1 and R2 | PASS 22/22 and 31/31 | `R1-checks/regression.json`, `tests.json` |
+| R2.1 | PASS six focus checks, 457 positions at each of 15 sizes, 114 layout samples, two 136-frame captures, no sampled contrast misses | `focus.json`, `motion.json`, `geometry.json`, `contrast.json` |
+| R3 | PASS 28/28 with current inventory, four mixed-inventory filters, eight mobile Back cycles at y2644 | `editorial-r5-results.json`, `typed.json`, `repeat.json` |
+| R4.1 | PASS 24/24 with current inventory and loopback access. Five objects × 301 offsets in both directions across 13 sizes, no reverse mismatches, collisions with visible window paths, overlap with type, overflow or seam | `edges-r5.json`, `dense.json` |
+| Product and authentication | PASS both existing browser suites and preview smoke test | `browser-flows.log`, `auth-runtime.log`, `preview-check.json` |
+| R5 functionality | PASS 42/42 across desktop and phone. Includes loading, guest empty, failed request, retry, missing photo, student wishlist, dashboard routing, owner access, FAQ keyboard order, CTA focus, footer routes, KIT link without location, theme persistence, touch, wheel, resize, Back and Forward, duplicate setup, reduced motion, delayed and failed images, missing libraries and injected guide failure | `finale-tests.json` |
+| R5 geometry | PASS 7844 sampled offsets and matching return positions across 13 sizes × two themes. All five tracks reached rest. No positive horizontal overflow or coverage gaps. All footer links fit at the end | `layout.json`, `screenshots.json` |
+| BLOCKED | Offline CSP blocks a legacy external decoration during authentication. Guest Help reaches sign-in and signed-in Help loads the request form. Publication rights, approval and hero film remain outstanding | `finale-tests.json`, `R1-checks/regression.json` |
+| UNTESTED | Physical hardware, mobile browser chrome changes, other engines, screen-reader speech, production data, hosted security, recovery, final footage and cinematic deployment packaging | Separate release work |
+
+### Failures and adjusted verification
+
+- **FAIL on original counts.** Before any inventory adjustment, the accepted R3 harness with the R4.1 inventory passed 7/28 and R4.1 passed 12/24. See `editorial-r4-results.json` and `edges.json`. Counts of 10 and 8 after a failed story became 15 and 13. The gallery suite still checks all earlier IDs and files, plus the five new IDs and the two permitted responsive file stems. No behavioural assertion was dropped.
+- **FAIL during inspection.** Refresh could leave a reduced-size wordmark at the bottom. Replaced implicit start-state capture with explicit endpoints. Short landscape and 320 × 560 originally needed another scroll to see the top footer links. Tightened only short-view spacing. See `layout-before-compact.json` and the final `layout.json`.
+- **FAIL with loopback unreachable.** The network sandbox timed out on local WebPs during persisted returns. This could trigger the existing missing-image fallback. See `edges-r5-attempt1.json`, `before-rebind-edges-r5.json`, `sandbox-edges-r5.json` and `restore-test.json`. Avoiding reassignment of unchanged image sources alone did not fix the network restriction. With the isolated server reachable, the identical intercepted history scenarios passed 10/10 in `loopback-history.json` and the full 24-case run passed. Both layouts reported persisted pageshow. The R5 KIT link returned at y11909 and y9593 respectively.
+- **FAIL on external decoration.** The first R5 pass was 26/32 and an expanded pass 33/34. See `initial-finale-tests.json` and `second-finale-tests.json`. The new tests now require no homepage errors, assert the auth destination and form or dashboard, and record only the known blocked sign-in image separately. The original application suites remain unchanged.
+- **Capture tooling.** A first timeline probe passed a live GSAP object across the test boundary. A boolean readiness check fixed the capture. The first MP4 container clock rounded the focused duration by 0.65 ms. A lossless remux with a 90000-unit clock preserved every frame and passed the original duration assertion. See `initial-walk.log`, `decode-before-remux.log` and `decode.log`.
+
+### Measurements and recordings
+
+The eight standard viewports are 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768, 768 × 1024, 430 × 932, 390 × 844 and 360 × 800. Additional geometry covers 844 × 390, 800 × 360, 1024 × 1024, 900 × 1100 and 320 × 560. At each size and theme we measured offsets from all five trigger ranges, then reversed at the same integer positions. Comparisons include word colours, mask, step offsets, image transforms, brand scale, page height and overflow. Minimum sampled image cover margin was 3.15 CSS px. Minimum computed mission contrast was 6.06 to 1 in light and 9.74 to 1 in dark, rounded down. Checks use rendered colour values and exclude antialiasing. The 221 responsive captures include both themes, reduced views and five extra footer sizes. Visual inspection sampled screenshots and all four timestamped sheets. Automated geometry does not certify every pixel.
+
+| H.264 recording at 30 fps | Decoded frames | Duration | Bottom scroll |
+|---|---:|---:|---:|
+| CampusStay-R5-1440.mp4 | 1229 | 40.967 s | 13729 |
+| CampusStay-R5-390.mp4 | 1229 | 40.967 s | 10989 |
+| CampusStay-R5-Full-1440.mp4 | 1477 | 49.233 s | 13729 |
+| CampusStay-R5-Full-390.mp4 | 1436 | 47.867 s | 10989 |
+
+The focused captures start at 76.2% of the R4.1 journey, hold the real bottom and reverse at 24.67 s back to the five objects. The full walks include the 3.80 s entrance, hero and all intermediate sections with consent previously saved. The guest fixture shows the actual empty state. The full and focused versions share the same forward browser frames. FFprobe counted frames and FFmpeg decoded every frame. `continuity.json` and `recording-*.json` cover direction, positions, cover margin, layout shifts, mask and brand changes. No mismatched offsets or missing in-view images. Maximum focused mask change per frame was .039621 and .034752, and maximum wordmark scale change .0045 and .0053.
+
+A separate real-time run used 720 requestAnimationFrame intervals per viewport over a forward and reverse trip, with images warmed, outside recording. Median 16.7 ms and p95 16.8 ms on both. Worst 17.6 ms desktop and 17.2 ms phone. No long tasks, layout events or added layout shifts during motion. Desktop had a .000919 prior shift. See `performance.json`. These callback intervals do not establish device frame delivery.
+
+### Reproduction
+
+Use a fresh copy of the review folder, the isolated worktree as current directory, the R0 cached SDK and animation libraries, Chrome, Node with Playwright and Sharp, FFmpeg and FFprobe. The preview must be reachable at 127.0.0.1 port 8155 during history checks. Keep the real runtime excluded. Start the external `start.ps1`. Follow the historical R2.1 capture commands below, using the R5 directory, then run the following external scripts. Check the JSON statuses as some harnesses record individual failures and continue.
+
+```powershell
+node supabase/tests/browser-flows.cjs
+node supabase/tests/auth-runtime.cjs
+foreach ($test in 'R1-checks/regress','checks','focus','check-preview','editorial-r5','typed','repeat','edges-r5','dense','loopback-history','finale-tests','layout','responsive','walk','decode','performance-r5') {
+  node "$evidence/$test.cjs"
+}
+git diff --check
+```
+
+## Historical R4.1 · Five-object verification
 
 External evidence in CampusStay-R4.1. The interactive report and side-by-side recordings pair each R4 frame on the left with R4.1 on the right. Local headless Chrome 159 used the R0 library cache, synthetic users, intercepted SDK requests and loopback preview. No production runtime or hosted services.
 

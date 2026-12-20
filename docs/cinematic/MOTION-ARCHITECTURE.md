@@ -1,4 +1,4 @@
-# R4.1 motion lifecycle
+# R5.1 motion lifecycle
 
 | Owner | Homepage responsibility |
 |---|---|
@@ -10,7 +10,24 @@
 | `js/cinematic/opening.js` | A first-paint gate and the single `campus-arrival` timeline, under the coordinator’s abort signal. |
 | `js/cinematic/editorial.js` | Seven scrubbed triggers inside the coordinator context. One word colour track, one frame variable, one heading transform and four image transforms. |
 | `js/cinematic/story.js` | Two scoped triggers for the room entrance and reversible objects, illustration and surface blend. |
+| `js/cinematic/finale.js` | Five scoped ranges for the mission, shared room, guide, neighbourhood and signature. |
 | `js/cinematic/motion.js` | One session with a reversible hero exit, root sentinel, GSAP context, registration, optional Lenis and refresh lifecycle. CSS owns control and category transitions. |
+
+## R5 · Five additional scroll ranges
+
+`js/cinematic/finale.js` mounts once inside the existing controller context, after the story. Five nested contexts hold five scrubbed GSAP timelines. With all modules active the inventory is 15. No pin, new ticker, scroll listener, extra Lenis instance or new dependency. Timeline units below express proportions of scroll distance. There is no playback clock or catch-up delay.
+
+| Trigger | Start → end | Target and interpolation |
+|---|---|---|
+| `chapter-light` | chapter text block top 90% → bottom 56% | Move the heading down 9% at entry and settle to zero. Each word mixes muted with its inherited theme colour from 0 to 100%, using .55 units and .14 stagger. The accent remains theme-aware. |
+| `reading-frame` | frame top bottom → bottom top | Over the first 53%, remove top 5%, bottom 12%, side 17% or 9% and radius 14vw with sine in-out. Across the whole range scale the image 1.21 → 1.07 and translate −2.5% → 2.5% linearly. Overscan covers the entire layout box. |
+| `guide-steps` | grid top bottom → bottom 56% | Four steps rise 36px with a .46 duration and .22 stagger while their background and rule move from ink toward the assigned tone. Each SVG moves up 7px, scales .82 → 1 and fades .62 → 1 over .32 with the same stagger. Text remains opaque. |
+| `campus-lane` | figure top bottom → bottom top | Scale 1.13 → 1.06 and translate −2% → 2% linearly in a stationary arch. |
+| `campus-signature` | footer top bottom → bottom bottom | Arch at .24–.94, scale .76 → 1 and rise from 12%. Name at .37–1, scale .93 → 1 and rise from 14%. Rules, hit target, link groups and copyright remain in flow. |
+
+Every track uses explicit endpoints. Refresh preserves resting transforms. The existing resize, orientation, font and main-size refresh path recalculates boundaries when listing results or FAQ answers change height. Aborting the parent reverts the nested contexts on preference changes and pagehide. Pageshow rebuilds against the restored offset. The registry avoids assigning an unchanged source on return, while unavailable images remain eligible for retry and profile changes still select a new crop.
+
+Each scene catches setup errors and reverts only its own context. Loading failures preserve an olive frame, caption and all controls. All text, routes and the brand are present without the motion libraries. Initial or live reduced motion bypasses the timelines and shows the full frames and signature. Native touch and the fine-pointer smoothing policy are unchanged. R4.1 object trajectories, stage geometry, colour equations and the 3.80 s opening have no new motion writers.
 
 ## R4.1 · Five independent paths
 

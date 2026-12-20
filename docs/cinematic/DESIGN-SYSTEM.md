@@ -1,4 +1,4 @@
-# CampusStay · R4.1 design system
+# CampusStay · R5.1 design system
 
 The homepage starts with a quiet study by a window. The dark left wall holds a single high-contrast heading, a location-aware form and a line of supporting copy. The bright right side carries the image. Portrait crops lift the view of the window above the copy. A custom line drawing of a sun inside an arch sits with the wordmark. The ink field continues through the statement, expanding bedroom and four category links. Live inventory keeps its existing surface and data.
 
@@ -12,6 +12,20 @@ Only `index.html` loads this stack. Scope is `.home-page[data-experience="cinema
 4. `opening.css` owns only the first-visit state, media layers and scrims, skip and playback controls. The mark shares the final navbar link and existing Instrument Serif faces. The arch comes from the CampusStay symbol. Its top corners mirror the sunrise arc. The lower corners remain square as the frame widens.
 
 5. `editorial.css` owns statement line composition, the visible photo frame and the gallery. The existing dark tokens also cover the privacy choices in their original location. Consent stays in flow and can be managed without covering the search or gallery.
+
+## R5 · From campus search to the signature
+
+`css/cinematic/finale.css` follows the story styles on the homepage alone. After the window, the campus prompt and the existing KIT link share the width of the container. The link occupies 42% before stacking at 48rem and below. A ruled baseline and a circular arrow lead into the mission. A fine rule introduces the new chapter without changing the surface beneath the departing window. The six words run across two authored lines in one heading. The opening line starts at the left gutter and the italic ending returns to the opposite edge. A short note about reading and sharing a table leads into the chair and window. The illustration caption stays on the reading surface.
+
+| Sequence | Composition and adaptation |
+|---|---|
+| 13–14 | Instrument Serif up to 15rem. Portrait through 48rem uses 14vw. A fixed layout box of min(57vw, 94svh) becomes min(122vw, 75svh) in compact portrait. The opening inset falls from 17% per side to 9% on compact screens. Light and dark preferences use their own ink, paper, muted and accent values. |
+| 15 | The four numbered instructions and original icons sit on a progression of olive and clay surfaces. Four columns become two at 74rem and one at 40rem. On phones each icon shares a narrow margin with its number. The heading scrolls in flow. |
+| Product | The existing renderer supplies recently listed stays. The loading region announces changes. Error, retry, no-photo, empty and wishlist states retain their separate meanings. The caption states the KIT radius in all states. Empty and failed results pair one message with one action. At 48rem and above a single result uses a 5-to-6 photo and details split. The wishlist button shares the photo cell. Student and owner links fill their tinted panels and retain their original targets. Hover and keyboard focus change the tint and arrow, with an outline around the whole focused link. FAQ buttons sit opposite their heading on wide screens. The search link returns focus to the college input. |
+| 16 | A tall street scene echoes the sunrise arch, facing the KIT heading, current 5 km scope, campus browse link, moderation terms and review empty state. At smaller widths the image follows the heading and leads into the copy. There is no approved collection of homepage testimonials. Listing-specific reviews stay on their existing detail path. The campus link uses no location prompt. |
+| 17 | Three link groups, one large home link containing the arch and fitted SVG text, then the complete copyright notice. The text uses the two local display faces and a shared baseline. Wide screens distribute space over a viewport minimum. Phones group Explore and CampusStay above Support. Short screens tighten vertical spacing and landscape limits the signature width by height. Content can grow with larger text. |
+
+Removed unsupported regional, ranking, verification, brokerage and listing-frequency language from homepage metadata, the footer and the empty state. “Verified” refers to a publication decision as explained in the FAQ. Students should confirm property details with the owner. KIT is the search origin and no affiliation is claimed. Approval of the visual direction, original illustrations and wording remains with the owner.
 
 ### R4.1 · Five objects around the window
 
