@@ -1,0 +1,232 @@
+/* Shared UI controls, surfaces, status pills, forms, and dialogs
+   for secondary CampusStay pages (.cs-page[data-experience="cinematic"]). */
+:where(.cs-page[data-experience="cinematic"]) {
+  /* Buttons */
+  .btn, .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    min-height: 44px;
+    padding: .65em 1.35em;
+    border-radius: var(--pill);
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font: 550 .94rem/1.2 var(--ui);
+    white-space: nowrap;
+    transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease), border-color var(--quick) var(--ease);
+  }
+  .btn:hover, .chip:hover { background: var(--surface-sunken); }
+  .btn-primary {
+    background: var(--action);
+    color: var(--on-action);
+    border-color: var(--action);
+  }
+  .btn-primary:hover { background: var(--hover); border-color: var(--hover); color: var(--paper); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { background: var(--surface-sunken); }
+  .btn-danger { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+  .btn-danger:hover { background: var(--error); color: var(--paper); }
+  .btn-call { background: var(--olive); border-color: var(--olive); color: var(--paper); }
+  .btn-call:hover { background: var(--rust); border-color: var(--rust); }
+  .btn-wa { background: #1e5c3b; border-color: #1e5c3b; color: #fff; }
+  .btn-wa:hover { background: #16482d; border-color: #16482d; }
+  .btn-sm { min-height: 38px; padding: .45em 1em; font-size: .86rem; }
+  .btn-block { width: 100%; }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--round);
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: transparent;
+    transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease);
+  }
+  .icon-btn:hover { background: var(--surface-sunken); color: var(--accent); }
+  .cs-header[data-nav-tone="dark"] .icon-btn:hover { background: rgb(255 240 202 / 12%); color: var(--apricot); }
+
+  /* Editorial page header */
+  .page-head {
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .page-head h1 { margin-bottom: .5rem; }
+  .page-head .sub, .page-head p {
+    font-size: clamp(1rem, .95rem + .25vw, 1.15rem);
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  /* Surfaces (replaces glassmorphism) */
+  .cs-surface, .account-surface {
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  /* Badges & status pills */
+  .tag, .status-pill, .status-badge, .role-badge, .verification-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .3em;
+    padding: .26rem .68rem;
+    border-radius: var(--pill);
+    font: 600 .74rem/1.2 var(--ui);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    background: var(--surface-sunken);
+    color: var(--text);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .tag.type { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tag.verified, .status-pill.verified, .status-badge.published, .status-badge.approved, .verification-badge {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  }
+  .status-pill.pending, .status-badge.pending, .status-badge.clarification, .status-badge.draft {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+  }
+  .tag.full, .status-pill.rejected, .status-badge.rejected, .status-badge.suspended {
+    background: var(--error-bg);
+    color: var(--error);
+    border-color: color-mix(in srgb, var(--error) 35%, transparent);
+  }
+  .status-badge.paused, .status-badge.rented, .role-badge {
+    background: var(--info-bg);
+    color: var(--info);
+    border-color: color-mix(in srgb, var(--info) 35%, transparent);
+  }
+
+  /* Forms — 16px floor avoids iOS Safari auto-zoom */
+  :is(input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="number"], input[type="date"], input[type="search"], select, textarea) {
+    width: 100%;
+    min-height: 46px;
+    padding: .68rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+    color: var(--text);
+    font: 400 1rem/1.4 var(--ui);
+    transition: border-color var(--quick) var(--ease), box-shadow var(--quick) var(--ease);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  :is(input, select, textarea):focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+  input[type="checkbox"], input[type="radio"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--olive);
+    flex: none;
+    cursor: pointer;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--olive);
+    cursor: pointer;
+  }
+  [data-theme="dark"] & :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+    accent-color: var(--apricot);
+  }
+  select {
+    background-color: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* Empty state & loading skeleton */
+  .empty-state, .empty-account-state {
+    grid-column: 1 / -1;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: .75rem;
+    padding: clamp(2.5rem, 6vw, 4rem) var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+  }
+  .empty-state .big, .empty-icon {
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    border-radius: var(--radius-card);
+    background: var(--surface-sunken);
+    border: 1px solid var(--line);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--paper) 35%, transparent), transparent);
+    animation: cs-shimmer 1.5s infinite;
+  }
+  @keyframes cs-shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after { animation: none; }
+  }
+
+  /* Notice / status bars */
+  .cs-notice {
+    padding: .85rem 1rem;
+    border-radius: var(--radius-field);
+    border: 1px solid var(--line);
+    background: var(--surface-sunken);
+    color: var(--text);
+    font-size: .92rem;
+  }
+  .cs-notice.is-error { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+  .cs-notice.is-success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+  .cs-notice.is-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+
+  /* Dialog / modal backdrop */
+  dialog {
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--text);
+    max-width: min(94vw, 36rem);
+    width: 100%;
+    box-shadow: 0 28px 64px rgb(14 18 1 / 38%);
+  }
+  dialog::backdrop { background: rgb(14 18 1 / 68%); }
+
+  /* Spinner */
+  .spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--round);
+    animation: cs-spin .7s linear infinite;
+    margin-right: .45em;
+    vertical-align: -2px;
+  }
+  @keyframes cs-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner { animation: none; }
+  }
+}

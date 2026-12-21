@@ -45,7 +45,7 @@ const CS = {
   /* ---------- navbar + mobile menu ---------- */
   initNav() {
     const nav = document.querySelector('.navbar');
-    const cinematic = document.body.matches('.home-page[data-experience="cinematic"]');
+    const cinematic = document.body.matches('[data-experience="cinematic"]');
     if (nav && !cinematic) {
       let ticking = false;
       const updateNav = () => {
@@ -93,8 +93,9 @@ const CS = {
         links = [
           ['owner-dashboard.html', 'Owner Dashboard'],
           ['my-listings.html', 'My Properties'],
-          ['add-property.html', 'Add Property'],
-          ['inquiries.html', 'Enquiries']
+          ['owner-onboarding.html?new=1', 'Add Property'],
+          ['inquiries.html', 'Enquiries'],
+          ['analytics.html', 'Analytics']
         ];
       } else {
         links = [
@@ -140,8 +141,9 @@ const CS = {
               ['profile.html', 'My profile'],
               ['owner-dashboard.html', 'Owner dashboard'],
               ['my-listings.html', 'My properties'],
-              ['add-property.html', 'Add property'],
+              ['owner-onboarding.html?new=1', 'Add property'],
               ['inquiries.html', 'Enquiries'],
+              ['analytics.html', 'Analytics'],
               ['notifications.html', 'Notifications'],
               ['settings.html', 'Settings'],
               ['help.html', 'Help & support']
@@ -654,6 +656,8 @@ const CS = {
     if (!l) return "";
     const fav = CS.inWishlist(l.id);
     const rating = CS.avgRating(l);
+    const reviewTotal = CS.reviewCount(l);
+    const reviewLabel = `${reviewTotal} ${reviewTotal === 1 ? "review" : "reviews"}`;
     const facs = (l.facilities || [])
       .slice(0, 3)
       .map(
@@ -676,7 +680,7 @@ const CS = {
     return `
     <article class="listing-card glass reveal in tilt card-3d">
       <a href="property.html?id=${id}" class="lc-media">
-        ${imgUrl ? `<img src="${imgUrl}" alt="${title}" loading="lazy">` : '<span>No photo available</span>'}
+        ${imgUrl ? `<img src="${imgUrl}" alt="${title}" loading="lazy">` : '<span class="lc-no-photo">No photo available</span>'}
         <span class="lc-badges">
           <span class="tag type">${type}</span>
           ${l.verified ? '<span class="tag verified">✓ Verified</span>' : ""}
@@ -689,11 +693,11 @@ const CS = {
           <a href="property.html?id=${id}"><h3>${title}</h3></a>
           <span class="rating-chip">${rating ? "★ "+rating : "Unrated"}</span>
         </div>
-        <div class="lc-loc">📍 ${area} · ${CS.reviewCount(l)} reviews</div>
+        <div class="lc-loc">${area} · ${reviewLabel}</div>
         <div class="lc-facilities">${facs}${more}</div>
         <div class="lc-foot">
           <span class="price">${CS.inr(l.rent)}<small>${l.rent_period ? '/'+l.rent_period : ' (confirm period)'}</small></span>
-          <span class="dist">${distanceKm != null ? "📏 " + distanceKm.toFixed(1) + " km away" : ""}</span>
+          <span class="dist">${distanceKm != null ? distanceKm.toFixed(1) + " km away" : ""}</span>
         </div>
       </div>
     </article>`;
@@ -825,8 +829,8 @@ const CS = {
 document.addEventListener("DOMContentLoaded", () => {
   CS.initTheme();
   CS.initNav();
-  if (document.body.matches('.home-page[data-experience="cinematic"]')) {
-    // The homepage owns its navigation disclosure and motion lifecycle.
+  if (document.body.matches('[data-experience="cinematic"]')) {
+    // Cinematic pages own their navigation disclosure and motion lifecycle.
     CS.initCookieConsent();
     return;
   }

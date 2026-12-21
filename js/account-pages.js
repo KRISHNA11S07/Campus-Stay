@@ -109,10 +109,18 @@ document.addEventListener('cs:auth-ready', async (event) => {
         const hydrated = await Promise.all(data.map(async (listing) => ({ ...listing, property_media: await resolveMediaUrls(listing.property_media || []) })));
         root.innerHTML = hydrated.map((listing) => {
           const media = [...(listing.property_media || [])].sort((a, b) => a.display_order - b.display_order);
-          const thumb = media[0]?.file_url || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=700&auto=format&fit=crop';
+          const safeThumb = typeof CS !== 'undefined' && CS.safeImageUrl ? CS.safeImageUrl(media[0]?.file_url || '') : '';
           const status = ['pending', 'verified', 'rejected'].includes(listing.verification_status) ? listing.verification_status : 'pending';
-          return `<article class="account-surface listing-management-card"><img class="listing-thumb" src="${escapeHTML(thumb)}" alt="${escapeHTML(listing.title)}"><h2>${escapeHTML(listing.title)}</h2><p>${escapeHTML(listing.area || 'Area not set')} · ${escapeHTML(String(listing.type || '').toUpperCase())} · ₹${Number(listing.rent || 0).toLocaleString('en-IN')}${listing.rent_period ? "/"+listing.rent_period : " (confirm period)"}</p><div class="listing-management-foot"><span class="status-pill ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span><a class="btn btn-ghost btn-sm" href="add-property.html?edit=${encodeURIComponent(listing.id)}&type=${encodeURIComponent(listing.type)}">Edit</a></div></article>`;
+          return `<article class="account-surface listing-management-card">${safeThumb ? `<img class="listing-thumb" src="${escapeHTML(safeThumb)}" alt="${escapeHTML(listing.title)}">` : '<div class="thumb-fallback">No photo available</div>'}<h2>${escapeHTML(listing.title)}</h2><p>${escapeHTML(listing.area || 'Area not set')} · ${escapeHTML(String(listing.type || '').toUpperCase())} · ₹${Number(listing.rent || 0).toLocaleString('en-IN')}${listing.rent_period ? "/"+listing.rent_period : " (confirm period)"}</p><div class="listing-management-foot"><span class="status-pill ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span><a class="btn btn-ghost btn-sm" href="add-property.html?edit=${encodeURIComponent(listing.id)}&type=${encodeURIComponent(listing.type)}">Edit</a></div></article>`;
         }).join('');
+        root.querySelectorAll('img.listing-thumb').forEach((img) => {
+          img.addEventListener('error', () => {
+            const fallback = document.createElement('div');
+            fallback.className = 'thumb-fallback';
+            fallback.textContent = 'No photo available';
+            img.replaceWith(fallback);
+          }, { once: true });
+        });
       }
     } catch (error) {
       console.warn('[Account] listing load failed:', error.message);

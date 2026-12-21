@@ -10,7 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let mode = 'signin';
   let redirecting = false;
   const $ = (id) => document.getElementById(id);
-  const authCard = $('auth-card');
+  const nextTarget = new URLSearchParams(location.search).get('next') || '';
+  const ownerIntent = /^owner-(application|dashboard|onboarding)\.html/i.test(nextTarget);
+  const intentNotice = $('auth-intent-notice');
+  if (intentNotice && ownerIntent) {
+    intentNotice.textContent = 'Sign in or create an account to apply for owner access or open your workspace. Owner privileges are granted only after administrator review.';
+    intentNotice.hidden = false;
+  }
 
   const authUnavailable = getSupabaseConfigurationError() ||
     (!getSupabase()?.auth && 'The sign-in service could not load. Reload the page to try again.');
@@ -93,9 +99,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if ($('signup-form')) $('signup-form').hidden = !signingUp;
     if ($('signin-form')) $('signin-form').hidden = signingUp;
-    if ($('auth-role-copy')) {
-      $('auth-role-copy').textContent = role === 'owner' ? 'You are continuing as an Owner' : 'You are continuing as a Student';
-    }
     if ($('btn-signup')) $('btn-signup').textContent = 'Create account';
     if ($('btn-signin')) $('btn-signin').textContent = 'Sign in';
     if ($('btn-switch-mode')) $('btn-switch-mode').textContent = signingUp ? 'Sign in instead' : 'Create an account';
@@ -108,14 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       mode = button.dataset.mode;
       document.querySelectorAll('[data-mode]').forEach((item) => item.classList.toggle('active', item === button));
-      updateUI();
-    });
-  });
-
-  document.querySelectorAll('[data-role]').forEach((button) => {
-    button.addEventListener('click', () => {
-      role = button.dataset.role;
-      document.querySelectorAll('[data-role]').forEach((item) => item.classList.toggle('active', item === button));
       updateUI();
     });
   });
@@ -309,21 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
         showMessage('We could not restore that session. Please sign in again.', 'error');
       }
     }
-  }
-
-  // Decorative card movement is intentionally disabled for touch and reduced motion.
-  if (authCard && !matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) {
-    authCard.addEventListener('pointermove', (event) => {
-      const box = authCard.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - 0.5;
-      const y = (event.clientY - box.top) / box.height - 0.5;
-      authCard.style.setProperty('--auth-rotate-x', `${(-y * 1.25).toFixed(2)}deg`);
-      authCard.style.setProperty('--auth-rotate-y', `${(x * 1.25).toFixed(2)}deg`);
-    });
-    authCard.addEventListener('pointerleave', () => {
-      authCard.style.removeProperty('--auth-rotate-x');
-      authCard.style.removeProperty('--auth-rotate-y');
-    });
   }
 
   updateUI();

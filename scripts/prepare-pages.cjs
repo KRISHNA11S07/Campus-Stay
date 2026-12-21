@@ -16,6 +16,11 @@ for (const folder of ['js','css']) {
   fs.cpSync(path.join(root,folder),path.join(destination,folder),{recursive:true,
     filter:source => fs.statSync(source).isDirectory() || (/\.(js|css)$/.test(source) && !/runtime-config(\.example)?\.js$/.test(source))});
 }
+const cinematicAssets = path.join(root,'assets','cinematic');
+if (fs.existsSync(cinematicAssets)) {
+  fs.cpSync(cinematicAssets,path.join(destination,'assets','cinematic'),{recursive:true,
+    filter:source => fs.statSync(source).isDirectory() || /\.(webp|woff2|txt)$/i.test(source)});
+}
 fs.writeFileSync(path.join(destination,'js/runtime-config.js'),
   'window.CAMPUSSTAY_RUNTIME_CONFIG = Object.freeze('+JSON.stringify({supabaseUrl:url,supabasePublishableKey:key})+');\n');
 console.log('Prepared static Pages artifact with public browser configuration.');

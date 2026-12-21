@@ -1,0 +1,136 @@
+/* Student Discovery — listings.html */
+:where(.cs-page[data-experience="cinematic"]) {
+  .results-layout {
+    display: grid;
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  /* Filter sidebar */
+  .filters {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    display: grid;
+    gap: 1.35rem;
+    padding: 1.35rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .filters-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-bottom: .85rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .filters-head h2 {
+    font: 600 1rem/1.2 var(--ui);
+    letter-spacing: 0;
+  }
+  .f-group {
+    display: grid;
+    gap: .55rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .f-group:last-child { padding-bottom: 0; border-bottom: 0; }
+  .f-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    font: 600 .74rem/1.3 var(--ui);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+  }
+  .range-val {
+    font-size: .84rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .f-check {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: .92rem;
+    color: var(--text);
+    cursor: pointer;
+    min-height: 30px;
+  }
+  .f-check.is-soon {
+    opacity: .56;
+    cursor: not-allowed;
+    font-size: .86rem;
+    color: var(--muted);
+  }
+  .soon-tag {
+    margin-left: auto;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: .14rem .45rem;
+    border-radius: var(--pill);
+    border: 1px solid var(--line);
+  }
+  #facility-filters {
+    display: grid;
+    gap: .3rem;
+    max-height: 15.5rem;
+    overflow-y: auto;
+    padding-right: .25rem;
+  }
+
+  /* Results bar & sort */
+  .results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .results-bar .count {
+    font: 500 .98rem/1.3 var(--ui);
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .results-controls {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+  }
+  .sort-select {
+    width: auto;
+    min-width: 11.5rem;
+    min-height: 40px;
+    padding: .45rem .85rem;
+    font-size: .9rem;
+    border-radius: var(--pill);
+  }
+
+  /* Defect #3 fix: explicit desktop hide with specificity above .btn */
+  .btn.filters-toggle { display: none; }
+
+  @media (max-width: 64rem) {
+    .results-layout { grid-template-columns: minmax(0, 1fr); }
+    .filters { position: static; display: none; }
+    .filters.open { display: grid; }
+    .btn.filters-toggle { display: inline-flex; }
+    .results-layout .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 36rem) {
+    .results-layout .listing-grid { grid-template-columns: minmax(0, 1fr); }
+    .results-controls { width: 100%; justify-content: space-between; }
+    .sort-select { flex: 1 1 auto; }
+  }
+}

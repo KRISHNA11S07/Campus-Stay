@@ -167,7 +167,7 @@ async function renderSupabaseProperty(id, root) {
           <span class="avail ${prop.available ? 'yes' : 'no'}"><span class="dot"></span>${prop.available ? 'Available now' : 'Currently full'}</span>
           <div class="big-price" style="margin:.6rem 0 1rem;">${CS.inr(prop.rent)}<small>${prop.rent_period ? '/'+prop.rent_period : ' (confirm period)'}</small></div>
           <div class="kv"><span>Security deposit</span><b>${CS.inr(prop.deposit)}</b></div>
-          <div class="kv"><span>Accommodation type</span><b style="text-transform:capitalize;">${escapeHTML(prop.type)}</b></div>
+          <div class="kv"><span>Accommodation type</span><b style="text-transform:capitalize;">${prop.type === 'pg' ? 'PG' : escapeHTML(prop.type)}</b></div>
           ${distKm != null ? `<div class="kv"><span>Distance from college</span><b>${distKm.toFixed(1)} km</b></div>` : ''}
           <div class="kv"><span>For</span><b>${prop.gender === 'any' ? 'Everyone' : prop.gender === 'female' ? 'Girls' : 'Boys'}</b></div>
 
@@ -183,7 +183,7 @@ async function renderSupabaseProperty(id, root) {
               <a class="btn btn-wa" href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener">💬 WhatsApp</a>
             </div>
             ` : '<p style="font-size:.85rem; color:var(--text-3); text-align:center; margin-top:.8rem;">Contact info not available yet.</p>'}
-            <p style="font-size:.78rem; color:var(--text-3); margin-top:.9rem; text-align:center;">Zero brokerage · Talk directly to the owner</p>
+            <p style="font-size:.82rem; color:var(--muted); margin-top:.9rem; text-align:center;">Contact the owner directly to confirm terms and availability.</p>
           </div>
         </div>
       </aside>
@@ -235,28 +235,28 @@ async function renderSupabaseProperty(id, root) {
 function buildGallery(images, title) {
   images = images.map(safeMediaUrl).filter(Boolean);
   title = escapeHTML(title);
-  if (images.length === 0) images = ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1100&auto=format&fit=crop'];
+  if (images.length === 0) return '<p class="empty-state">No property photo available.</p>';
   images = images.map(escapeHTML);
   const imgCount = images.length;
   if (imgCount === 1) {
     return `
-      <div class="gallery single-img glass reveal in" style="height:440px;">
-        <div class="g-main" style="width:100%; height:100%;"><img src="${images[0]}" alt="${title}" class="lightbox-trigger" data-index="0" style="width:100%; height:100%; object-fit:cover; border-radius:12px; cursor:pointer;"></div>
+      <div class="gallery single-img">
+        <div class="g-main"><img src="${images[0]}" alt="${title}" class="lightbox-trigger" data-index="0"></div>
       </div>`;
   } else if (imgCount === 2) {
     return `
-      <div class="gallery double-img glass reveal in" style="display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; height:440px;">
-        <div class="g-main" style="height:100%; overflow:hidden;"><img src="${images[0]}" alt="${title}" class="lightbox-trigger" data-index="0" style="width:100%; height:100%; object-fit:cover; border-radius:12px 0 0 12px; cursor:pointer;"></div>
-        <div class="g-main" style="height:100%; overflow:hidden;"><img src="${images[1]}" alt="${title}" class="lightbox-trigger" data-index="1" style="width:100%; height:100%; object-fit:cover; border-radius:0 12px 12px 0; cursor:pointer;"></div>
+      <div class="gallery double-img">
+        <div class="g-main"><img src="${images[0]}" alt="${title}" class="lightbox-trigger" data-index="0"></div>
+        <div class="g-main"><img src="${images[1]}" alt="${title}" class="lightbox-trigger" data-index="1"></div>
       </div>`;
   } else {
     const sideImgs = images.slice(1, 4);
     const gridRows = sideImgs.length;
     return `
-      <div class="gallery glass reveal in" style="display: grid; grid-template-columns: 2fr 1fr; gap: .8rem; height: 440px; border-radius:22px; overflow:hidden;">
-        <div class="g-main" style="height:100%; overflow:hidden;"><img src="${images[0]}" alt="${title}" class="lightbox-trigger" data-index="0" style="width:100%; height:100%; object-fit:cover; cursor:pointer;"></div>
-        <div class="g-side" style="display: grid; grid-template-rows: repeat(${gridRows}, 1fr); gap: .8rem; height: 100%;">
-          ${sideImgs.map((src, idx) => `<div style="overflow:hidden;"><img src="${src}" alt="${title} photo" class="lightbox-trigger" data-index="${idx + 1}" style="width:100%; height:100%; object-fit:cover; cursor:pointer;" loading="lazy"></div>`).join('')}
+      <div class="gallery">
+        <div class="g-main"><img src="${images[0]}" alt="${title}" class="lightbox-trigger" data-index="0"></div>
+        <div class="g-side" data-count="${gridRows}">
+          ${sideImgs.map((src, idx) => `<div><img src="${src}" alt="${title} photo" class="lightbox-trigger" data-index="${idx + 1}" loading="lazy"></div>`).join('')}
         </div>
       </div>`;
   }
@@ -273,7 +273,7 @@ function initLightbox(images, title, root) {
     lightbox.id = 'lightbox-modal';
     lightbox.className = 'lightbox-modal';
     lightbox.innerHTML = `
-      <span class="lightbox-close">&times;</span>
+      <button type="button" class="lightbox-close" aria-label="Close gallery">&times;</button>
       <button class="lightbox-prev" aria-label="Previous image">&#10094;</button>
       <div class="lightbox-content">
         <img id="lightbox-img" src="" alt="Property View">
