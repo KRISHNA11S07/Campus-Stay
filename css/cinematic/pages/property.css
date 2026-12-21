@@ -1,0 +1,292 @@
+/* Student Discovery — property.html */
+:where(.cs-page[data-experience="cinematic"]) {
+  .prop-wrap {
+    padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: .65rem;
+    height: clamp(18rem, 48vw, 28rem);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .gallery.single-img { grid-template-columns: minmax(0, 1fr); }
+  .gallery.double-img { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery .g-main, .gallery .g-side > div {
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--olive);
+  }
+  .gallery .g-side {
+    display: grid;
+    grid-template-rows: repeat(var(--side-count, 3), minmax(0, 1fr));
+    gap: .65rem;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .gallery .g-side[data-count="2"] { --side-count: 2; }
+  .gallery .g-side[data-count="3"] { --side-count: 3; }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform var(--slow) var(--ease);
+  }
+  .gallery img:hover { transform: scale(1.03); }
+
+  /* Two-column details layout */
+  .prop-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(19rem, 1fr);
+    gap: clamp(1.25rem, 2.8vw, 2.25rem);
+    align-items: start;
+  }
+  .prop-main { display: grid; gap: 1.25rem; min-width: 0; }
+  .prop-main > .glass, .prop-side > .glass, #prop-root > section.glass {
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: clamp(1.25rem, 2.4vw, 1.9rem);
+  }
+  .prop-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .prop-title-row h1 {
+    font-size: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+    line-height: 1.05;
+  }
+  .prop-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1.2rem;
+    margin-top: .55rem;
+    font-size: .94rem;
+    color: var(--muted);
+  }
+  .fac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: .65rem;
+  }
+  .fac-item {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .7rem .85rem;
+    border-radius: var(--radius-field);
+    background: var(--surface-sunken);
+    border: 1px solid var(--line);
+    font-size: .9rem;
+    color: var(--text);
+  }
+  .rules-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: .55rem;
+  }
+  .rules-list li {
+    display: flex;
+    gap: .6rem;
+    color: var(--secondary);
+    font-size: .95rem;
+  }
+  .map-frame {
+    width: 100%;
+    height: 320px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface-sunken);
+  }
+
+  /* Sidebar price & owner contact card */
+  .price-box {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+  }
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .28rem .7rem;
+    border-radius: var(--pill);
+    font: 600 .78rem/1.2 var(--ui);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .avail .dot { width: 8px; height: 8px; border-radius: var(--round); background: currentColor; }
+  .avail.yes { background: var(--success-bg); color: var(--success); }
+  .avail.no { background: var(--error-bg); color: var(--error); }
+  .big-price {
+    font: 400 clamp(2.1rem, 3vw, 2.75rem)/1.1 var(--display);
+    color: var(--text);
+    margin: .75rem 0 1.1rem;
+  }
+  .big-price small {
+    font: 400 .95rem/1.2 var(--ui);
+    color: var(--muted);
+    margin-left: .15em;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .62rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .92rem;
+  }
+  .kv span { color: var(--muted); }
+  .kv b { color: var(--text); text-align: right; }
+  .owner-row {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-top: 1.25rem;
+  }
+  .owner-row .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--round);
+    display: grid;
+    place-items: center;
+    background: var(--olive);
+    color: var(--cream);
+    font: 600 1.05rem/1 var(--ui);
+    flex: none;
+  }
+  .contact-btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin-top: 1rem;
+  }
+
+  /* Enquiry, booking & review forms appended to #prop-root */
+  #prop-root > .wizard-panel,
+  #prop-root > .account-surface {
+    display: grid;
+    gap: .9rem;
+    max-width: 48rem;
+  }
+  #prop-root > .btn { justify-self: start; }
+  .wizard-field {
+    display: grid;
+    gap: .4rem;
+    font-size: .9rem;
+    font-weight: 550;
+    color: var(--text);
+  }
+  #prop-root > section.glass {
+    display: grid;
+    gap: .75rem;
+  }
+  #prop-root > section.glass p {
+    padding-top: .7rem;
+    border-top: 1px solid var(--line);
+  }
+  #prop-root > section.glass p:first-of-type { border-top: 0; padding-top: 0; }
+
+  /* Lightbox */
+  .lightbox-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-notice);
+    background: rgb(14 18 1 / 94%);
+    color: var(--paper);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity var(--quick) var(--ease);
+  }
+  .lightbox-modal.show { opacity: 1; }
+  .lightbox-content {
+    max-width: min(92vw, 72rem);
+    max-height: 68vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  #lightbox-img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    transition: transform var(--quick) var(--ease);
+  }
+  .lightbox-close, .lightbox-prev, .lightbox-next {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--round);
+    display: grid;
+    place-items: center;
+    background: rgb(255 247 229 / 14%);
+    color: var(--paper);
+    border: 1px solid var(--light-line);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: var(--cream); color: var(--ink); }
+  .lightbox-close { top: 1rem; right: 1rem; }
+  .lightbox-prev { left: 1rem; top: 50%; translate: 0 -50%; }
+  .lightbox-next { right: 1rem; top: 50%; translate: 0 -50%; }
+  .lightbox-caption { font-size: .92rem; color: var(--cream); text-align: center; }
+  .lightbox-thumbnails { display: flex; gap: .5rem; max-width: 90vw; overflow-x: auto; padding-bottom: .25rem; }
+  .lightbox-thumb {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    opacity: .55;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .lightbox-thumb.active { opacity: 1; border-color: var(--apricot); }
+  .lightbox-zoom-controls { display: flex; gap: .5rem; }
+  .lightbox-zoom-controls button {
+    min-height: 38px;
+    padding: .35rem .9rem;
+    border-radius: var(--pill);
+    border: 1px solid var(--light-line);
+    color: var(--paper);
+    font-size: .84rem;
+  }
+  .lightbox-zoom-controls button:hover { background: var(--cream); color: var(--ink); }
+
+  @media (max-width: 62rem) {
+    .prop-layout { grid-template-columns: minmax(0, 1fr); }
+    .price-box { position: static; }
+    .gallery { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .gallery .g-main { height: 19rem; }
+    .gallery .g-side {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: repeat(var(--side-count, 3), minmax(0, 1fr));
+      height: 6.5rem;
+    }
+    .gallery.double-img { grid-template-columns: minmax(0, 1fr); }
+    .gallery.double-img .g-main { height: 15rem; }
+  }
+  @media (max-width: 34rem) {
+    .contact-btns { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery img:hover { transform: none; }
+  }
+}

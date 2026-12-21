@@ -76,34 +76,45 @@ async function loadMyProperties() {
 
   const hydratedProperties = await Promise.all(properties.map(async (prop) => ({ ...prop, property_media: await resolveMediaUrls(prop.property_media || []) })));
   container.innerHTML = hydratedProperties.map(prop => {
-    const thumb = prop.property_media && prop.property_media.length > 0
-      ? prop.property_media.sort((a, b) => a.display_order - b.display_order)[0].file_url
-      : 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=200&auto=format&fit=crop';
+    const thumbRaw = prop.property_media && prop.property_media.length > 0
+      ? [...prop.property_media].sort((a, b) => a.display_order - b.display_order)[0].file_url
+      : '';
+    const safeThumb = CS.safeImageUrl(thumbRaw);
 
     const statusClass = prop.listing_status;
     const statusLabel = prop.listing_status;
 
     return `
-      <div class="prop-status-card glass" data-prop-id="${prop.id}">
-        <img class="thumb" src="${CS.escapeHTML(CS.safeImageUrl(thumb))}" alt="${CS.escapeHTML(prop.title)}" loading="lazy">
+      <div class="prop-status-card" data-prop-id="${prop.id}">
+        ${safeThumb
+          ? `<img class="thumb" src="${CS.escapeHTML(safeThumb)}" alt="${CS.escapeHTML(prop.title)}" loading="lazy">`
+          : '<div class="thumb-fallback">No photo available</div>'}
         <div>
           <h3>${CS.escapeHTML(prop.title)}</h3>
           <p class="meta">
-            📍 ${CS.escapeHTML(prop.area || 'Location not set')} ·
+            ${CS.escapeHTML(prop.area || 'Location not set')} ·
             ${prop.type.toUpperCase()} ·
             ₹${prop.rent?.toLocaleString('en-IN') || '0'}${prop.rent_period ? "/"+prop.rent_period : " (confirm period)"}
           </p>
-          ${prop.rejection_reason ? `<p class="meta" style="color:#ef4444;margin-top:.3rem;">Reason: ${CS.escapeHTML(prop.rejection_reason)}</p>` : ''}
-          <div class="prop-card-actions" style="margin-top:.6rem; display:flex; gap:.5rem; flex-wrap:wrap;">
-            <a href="add-property.html?edit=${prop.id}&type=${prop.type}" class="btn btn-ghost btn-sm">✏️ Edit</a>
-            <a href="property.html?id=${prop.id}" class="btn btn-ghost btn-sm">👁️ View</a>
-            <button class="btn btn-ghost btn-sm" data-state="${prop.listing_status==='published'?'paused':'pending'}" data-id="${prop.id}">${prop.listing_status==='published'?'Pause':'Submit for review'}</button>
-            <button class="btn btn-ghost btn-sm" data-availability="${prop.available?'false':'true'}" data-id="${prop.id}">${prop.available?'Mark unavailable':'Mark available'}</button>
+          ${prop.rejection_reason ? `<p class="meta" style="color:var(--error);margin-top:.3rem;">Reason: ${CS.escapeHTML(prop.rejection_reason)}</p>` : ''}
+          <div class="prop-card-actions">
+            <a href="add-property.html?edit=${prop.id}&type=${prop.type}" class="btn btn-ghost btn-sm">Edit</a>
+            <a href="property.html?id=${prop.id}" class="btn btn-ghost btn-sm">View</a>
+            <button type="button" class="btn btn-ghost btn-sm" data-state="${prop.listing_status==='published'?'paused':'pending'}" data-id="${prop.id}">${prop.listing_status==='published'?'Pause':'Submit for review'}</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-availability="${prop.available?'false':'true'}" data-id="${prop.id}">${prop.available?'Mark unavailable':'Mark available'}</button>
           </div>
         </div>
         <span class="status-badge ${statusClass}">${statusLabel}</span>
       </div>`;
   }).join('');
+  container.querySelectorAll('img.thumb').forEach((img) => {
+    img.addEventListener('error', () => {
+      const fallback = document.createElement('div');
+      fallback.className = 'thumb-fallback';
+      fallback.textContent = 'No photo available';
+      img.replaceWith(fallback);
+    }, { once: true });
+  });
 }
 
 document.getElementById('my-properties').addEventListener('click',async event=>{

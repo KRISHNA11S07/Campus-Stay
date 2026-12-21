@@ -18,7 +18,11 @@ document.addEventListener('cs:auth-ready', async (event) => {
       if (!sb) throw new Error('Supabase is not configured.');
 
       if (role === 'owner') {
-        window.location.assign('owner-application.html');
+        const allowed = ['room', 'pg', 'hostel', 'flat'];
+        const requested = new URLSearchParams(location.search).get('type')
+          || (() => { try { return sessionStorage.getItem('cs:intended-property-type') || ''; } catch { return ''; } })();
+        const typeParam = allowed.includes(requested) ? '?type=' + encodeURIComponent(requested) : '';
+        window.location.assign('owner-application.html' + typeParam);
         return;
       }
       const preferences=profile.preferences || {};

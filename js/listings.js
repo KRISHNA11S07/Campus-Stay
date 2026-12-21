@@ -50,8 +50,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     .join('');
 
   /* Mobile filters toggle */
-  document.getElementById('filters-toggle').addEventListener('click', () =>
-    document.getElementById('filters').classList.toggle('open'));
+  const filtersPanel = document.getElementById('filters');
+  const filtersToggle = document.getElementById('filters-toggle');
+  filtersToggle.addEventListener('click', () => {
+    const open = filtersPanel.classList.toggle('open');
+    filtersToggle.setAttribute('aria-expanded', String(open));
+  });
 
   /* Range labels */
   const rentEl = document.getElementById('f-rent'), distEl = document.getElementById('f-dist');
@@ -118,11 +122,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!rows.length) {
       grid.innerHTML = `
-        <div class="empty-state glass" style="grid-column:1/-1;">
-          <div class="big">🔍</div>
+        <div class="empty-state">
+          <div class="big" aria-hidden="true">◌</div>
           <h3>Nothing matches those filters</h3>
-          <p style="color:var(--text-2); margin:.5rem 0 1.2rem;">${isWishlistView ? 'Your wishlist is empty — tap the ♡ on any listing to save it.' : 'Try widening your rent or distance range.'}</p>
-          <button class="btn btn-primary" id="empty-reset">${isWishlistView ? 'Browse listings' : 'Reset filters'}</button>
+          <p>${isWishlistView ? 'Your wishlist is empty — tap the heart on any listing to save it.' : 'Try widening your rent or distance range.'}</p>
+          <button type="button" class="btn btn-primary" id="empty-reset">${isWishlistView ? 'Browse listings' : 'Reset filters'}</button>
         </div>`;
       document.getElementById('empty-reset').addEventListener('click', () =>
         isWishlistView ? (location.href = 'listings.html') : resetFilters());
@@ -130,6 +134,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     grid.innerHTML = rows.map((r) => CS.listingCard(r.l, r.dist)).join('');
+    grid.querySelectorAll('.lc-media img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const fallback = document.createElement('span');
+        fallback.className = 'lc-no-photo';
+        fallback.textContent = 'No photo available';
+        img.replaceWith(fallback);
+      }, { once: true });
+    });
     CS.bindWishlistButtons(grid);
     if (CS._bindTilt) CS._bindTilt();
     grid.querySelectorAll('.reveal').forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 60));
@@ -153,11 +165,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     console.warn('[CampusStay] Load listings failed:', err?.message || err);
     document.getElementById('results-grid').innerHTML = `
-      <div class="empty-state glass" style="grid-column:1/-1; text-align:center; padding:3.5rem 1.5rem; border-radius:20px;">
-        <div class="big" style="font-size:2.5rem; margin-bottom:0.75rem;">⚠️</div>
+      <div class="empty-state">
+        <div class="big" aria-hidden="true">!</div>
         <h3>Could not load listings. Refresh to retry.</h3>
-        <p style="color:var(--text-2); margin:.5rem 0 1.2rem;">We had trouble communicating with the server. Please check your connection.</p>
-        <button class="btn btn-primary" onclick="location.reload()">Refresh Page</button>
+        <p>We had trouble communicating with the server. Please check your connection.</p>
+        <button type="button" class="btn btn-primary" onclick="location.reload()">Refresh Page</button>
       </div>`;
     return;
   }

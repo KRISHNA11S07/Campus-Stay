@@ -1,6 +1,25 @@
 document.addEventListener('cs:auth-ready', async ({detail:{profile,user}}) => {
-  if (profile.role === 'admin' || (profile.role === 'owner' && !new URLSearchParams(location.search).has('status'))) {
-    location.replace(profile.role === 'admin' ? 'admin-dashboard.html' : 'owner-dashboard.html');
+  const params = new URLSearchParams(location.search);
+  const allowedTypes = ['room', 'pg', 'hostel', 'flat'];
+  const requestedType = params.get('type') || '';
+  if (allowedTypes.includes(requestedType)) {
+    try { sessionStorage.setItem('cs:intended-property-type', requestedType); } catch {}
+  }
+  const savedType = allowedTypes.includes(requestedType)
+    ? requestedType
+    : (() => { try { const v = sessionStorage.getItem('cs:intended-property-type') || ''; return allowedTypes.includes(v) ? v : ''; } catch { return ''; } })();
+
+  if (profile.role === 'admin') {
+    location.replace('admin-dashboard.html');
+    return;
+  }
+  if (profile.role === 'owner' && !params.has('status')) {
+    if (savedType) {
+      try { sessionStorage.removeItem('cs:intended-property-type'); } catch {}
+      location.replace('owner-onboarding.html?new=1&type=' + encodeURIComponent(savedType));
+    } else {
+      location.replace('owner-dashboard.html');
+    }
     return;
   }
   const form = document.getElementById('application');

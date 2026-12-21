@@ -1,208 +1,212 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>List Your Property — CampusStay</title>
-  <meta name="description" content="List your room, PG, hostel or flat on CampusStay and reach students faster.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/account.css">
-  <link rel="stylesheet" href="css/experience.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
-  <style>
-    .owner-landing-shell {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 8rem 1.25rem 4rem;
-    }
-    .owner-landing-hero {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-    .owner-landing-hero .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .4rem .9rem;
-      border-radius: 999px;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--brand);
-      background: var(--grad-soft);
-      border: 1px solid rgba(99,102,241,.2);
-      margin-bottom: 1.2rem;
-    }
-    .owner-landing-hero h1 {
-      font: 800 clamp(2rem, 4.5vw, 3.2rem)/1.08 var(--font-display);
-      letter-spacing: -.06em;
-      margin: 0 0 1rem;
-    }
-    .owner-landing-hero h1 span {
-      background: var(--grad-brand);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .owner-landing-hero p {
-      max-width: 540px;
-      margin: 0 auto;
-      color: var(--text-2);
-      font-size: 1.05rem;
-      line-height: 1.65;
-    }
-    .owner-type-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-    .owner-type-card {
-      position: relative;
-      display: grid;
-      gap: .65rem;
-      padding: 1.5rem 1.25rem;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      text-align: center;
-      cursor: pointer;
-      transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
-      text-decoration: none;
-      color: inherit;
-    }
-    .owner-type-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(99,102,241,.4);
-      box-shadow: 0 16px 40px rgba(99,102,241,.12);
-    }
-    .owner-type-card .type-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      background: var(--grad-brand);
-      color: #fff;
-      font-size: 1.4rem;
-      box-shadow: 0 8px 20px rgba(99,102,241,.3);
-      transition: transform .3s var(--ease);
-    }
-    .owner-type-card:hover .type-icon { transform: scale(1.08) rotate(-4deg); }
-    .owner-type-card b {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-    .owner-type-card small {
-      color: var(--text-2);
-      font-size: .8rem;
-      line-height: 1.45;
-    }
-    .owner-type-card i {
-      position: absolute;
-      right: .8rem;
-      top: .8rem;
-      color: var(--brand);
-      font-style: normal;
-      font-size: 1rem;
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity .2s, transform .2s;
-    }
-    .owner-type-card:hover i { opacity: 1; transform: none; }
-    .owner-landing-footer {
-      text-align: center;
-      padding: 2rem 0;
-    }
-    .owner-landing-footer p {
-      color: var(--text-3);
-      font-size: .82rem;
-      margin-top: .8rem;
-    }
-    @media (max-width: 640px) {
-      .owner-type-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 400px) {
-      .owner-type-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Dark mode fixes */
-    [data-theme="dark"] .owner-type-card {
-      border-color: rgba(148,163,184,.14);
-      background: rgba(20,24,42,.5);
-    }
-    [data-theme="dark"] .owner-type-card:hover {
-      border-color: rgba(99,102,241,.5);
-      background: rgba(99,102,241,.1);
-    }
-    [data-theme="dark"] .owner-type-card b { color: #f1f5f9; }
-    [data-theme="dark"] .owner-type-card small { color: #9dafc8; }
-  </style>
+  <meta name="description" content="Apply to list rooms, PGs, hostels or flats within 5 km of KIT Kolhapur on CampusStay." />
+  <link rel="preload" href="assets/cinematic/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/cinematic/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/cinematic/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/cinematic/tokens.css" />
+  <link rel="stylesheet" href="css/cinematic/base.css" />
+  <link rel="stylesheet" href="css/cinematic/shell.css" />
+  <link rel="stylesheet" href="css/cinematic/ui.css" />
+  <link rel="stylesheet" href="css/cinematic/pages/owner-entry.css" />
+  <link rel="icon" href="data:," />
 </head>
-<body class="account-page">
-  <nav class="navbar">
-    <a href="index.html" class="logo"><span class="logo-mark">🏠</span><span>Campus<em>Stay</em></span></a>
-    <div class="nav-actions">
-      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">🌙</button>
-      <a href="#" class="btn btn-primary btn-sm" data-auth-cta>Account</a>
-    </div>
-  </nav>
+<body class="cs-page" data-experience="cinematic">
+  <a href="#list-types" class="skip">Skip to property types</a>
+  <div class="toast" role="status" aria-live="polite"></div>
 
-  <main class="owner-landing-shell">
-    <div class="owner-landing-hero">
-      <span class="kicker"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.15)"></span> Property Owner</span>
-      <h1>List your property.<br><span>Reach students faster.</span></h1>
-      <p>Join CampusStay to list your rooms, PGs, hostels or flats for students near top Maharashtra colleges. Verified listings, direct enquiries, zero brokerage.</p>
-    </div>
+  <header class="cs-header" data-nav-tone="dark">
+    <nav class="navbar" id="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="logo">
+        <svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 40V20a17 17 0 0 1 34 0v20H3Z" /><path d="M3 32l10-6 24 11M19 29l9-5 9 4M13 26a7 7 0 1 1 13-1M20 8v4m-9 0 2 3m14 0 2-3M7 21h3m20 0h3"/></svg>
+        <span><span>Campus</span><em>Stay</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#explore">Explore</a>
+        <a href="index.html#featured">Showcase</a>
+        <a href="index.html#how">How it works</a>
+        <a href="listings.html?view=wishlist">Wishlist</a>
+        <a href="auth.html?next=matches.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <span class="btn-label" hidden></span>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14.2A9 9 0 0 1 9.8 3.5 9 9 0 1 0 20.5 14.2Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a href="auth.html?next=owner-application.html" class="btn btn-sm" data-auth-cta>Sign in</a>
+        <button type="button" class="hamburger" aria-controls="mobile-links" aria-expanded="false" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobile-links">
+        <a href="index.html#explore">Explore</a>
+        <a href="index.html#featured">Showcase</a>
+        <a href="index.html#how">How it works</a>
+        <a href="listings.html?view=wishlist">Wishlist</a>
+        <a href="auth.html?next=matches.html">Dashboard</a>
+        <a href="auth.html?next=owner-application.html" data-auth-cta>Sign in</a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="owner-type-grid">
-      <a class="owner-type-card" href="owner-application.html">
-        <div class="type-icon">🏠</div>
-        <b>Room</b>
-        <small>Independent rooms for students who want privacy and flexibility.</small>
-        <i>→</i>
-      </a>
-      <a class="owner-type-card" href="owner-application.html">
-        <div class="type-icon">🏢</div>
-        <b>PG</b>
-        <small>Paying guest accommodation with meals and housekeeping.</small>
-        <i>→</i>
-      </a>
-      <a class="owner-type-card" href="owner-application.html">
-        <div class="type-icon">🏨</div>
-        <b>Hostel</b>
-        <small>Community living with study spaces, mess and shared facilities.</small>
-        <i>→</i>
-      </a>
-      <a class="owner-type-card" href="owner-application.html">
-        <div class="type-icon">🏬</div>
-        <b>Flat</b>
-        <small>Shared or full flats for students who want more space.</small>
-        <i>→</i>
-      </a>
-    </div>
+  <main>
+    <section class="owner-hero" data-surface="ink">
+      <div class="container owner-hero-grid">
+        <div>
+          <p class="kicker">Property owners · KIT Kolhapur</p>
+          <h1>List your stay.<br /><em>Reach students directly.</em></h1>
+          <p class="lead">Apply to publish rooms, PGs, hostels or flats within 5 km of KIT’s College of Engineering, Kolhapur. An administrator reviews your authority to list before publication. Manage private enquiries or optional contact details from your dashboard.</p>
+          <div class="owner-hero-actions">
+            <a href="owner-application.html" class="btn btn-primary">Apply for owner access ↗</a>
+            <a href="owner-dashboard.html" class="btn btn-ghost">Go to Owner Dashboard</a>
+          </div>
+        </div>
+        <figure class="owner-hero-figure">
+          <div class="owner-hero-arch">
+            <img src="assets/cinematic/editorial/lane.webp" width="1040" height="1300" alt="Illustration of a bicycle under flowering branches on a quiet residential lane" />
+          </div>
+          <figcaption>Residential lane near campus <span>Illustration</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <div class="owner-landing-footer">
-      <a href="owner-application.html" class="btn btn-ghost">List your property →</a>
-      <p>Already listed? Manage your properties from the dashboard.</p>
+    <section class="owner-band" id="list-types" aria-labelledby="types-heading">
+      <div class="container">
+        <div class="owner-band-head">
+          <div>
+            <p class="kicker">Choose a stay type</p>
+            <h2 id="types-heading">What are you <em>listing?</em></h2>
+          </div>
+          <p>Select your property category to begin owner verification. Approved owners continue directly to setup with this type preselected.</p>
+        </div>
+
+        <div class="owner-type-grid">
+          <a class="owner-type-card" href="owner-application.html?type=room">
+            <span class="owner-type-num">01</span>
+            <b>Room</b>
+            <small>Independent rooms for students looking for a quiet space of their own.</small>
+            <span class="owner-type-cta">Continue with Room <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="owner-type-card" href="owner-application.html?type=pg">
+            <span class="owner-type-num">02</span>
+            <b>PG</b>
+            <small>Paying guest stays with shared routine, housekeeping or meal options.</small>
+            <span class="owner-type-cta">Continue with PG <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="owner-type-card" href="owner-application.html?type=hostel">
+            <span class="owner-type-num">03</span>
+            <b>Hostel</b>
+            <small>Shared student residences with common facilities and house rules.</small>
+            <span class="owner-type-cta">Continue with Hostel <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="owner-type-card" href="owner-application.html?type=flat">
+            <span class="owner-type-num">04</span>
+            <b>Flat</b>
+            <small>Full or shared flats with kitchen access and independent schedules.</small>
+            <span class="owner-type-cta">Continue with Flat <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="owner-band" aria-labelledby="verification-heading">
+      <div class="container">
+        <div class="owner-band-head">
+          <div>
+            <p class="kicker">Verification process</p>
+            <h2 id="verification-heading">How owner review <em>works.</em></h2>
+          </div>
+          <p>CampusStay requires an approved owner application before any property can be submitted for publication.</p>
+        </div>
+
+        <div class="owner-faq-grid">
+          <div class="owner-faq-item">
+            <h3>What do I need to apply?</h3>
+            <p>Sign in with a confirmed account contact, share the property locality, and provide a checkable reference showing your authority to manage the stay. Leave out identity numbers, financial records and documents.</p>
+          </div>
+          <div class="owner-faq-item">
+            <h3>Can an authorized manager apply?</h3>
+            <p>Yes. Select Authorized manager on the application, describe your relationship to the property, and include a reference an administrator can verify.</p>
+          </div>
+          <div class="owner-faq-item">
+            <h3>When do students see my listing?</h3>
+            <p>After your owner application is approved and an administrator approves the completed listing for publication. Exact addresses stay private while public listings show approximate location.</p>
+          </div>
+          <div class="owner-faq-item">
+            <h3>Does CampusStay collect rent or brokerage?</h3>
+            <p>No. CampusStay does not process rent, deposits, or payments. Students send enquiries or contact you using the preferences you choose to discuss terms and arrange visits directly.</p>
+          </div>
+        </div>
+
+        <div class="owner-cta-strip">
+          <a class="btn btn-primary" href="owner-application.html">Apply or check your status ↗</a>
+          <div class="owner-cta-links">
+            <a href="help.html">Help and support</a>
+            <a href="privacy.html">Privacy policy</a>
+            <a href="terms.html">Terms and verification</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="privacy-choices"></div>
+
+  <footer class="cs-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="listings.html?type=room">Rooms</a></li>
+            <li><a href="listings.html?type=pg">PGs</a></li>
+            <li><a href="listings.html?type=hostel">Hostels</a></li>
+            <li><a href="listings.html?type=flat">Flats</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>CampusStay</h3>
+          <ul>
+            <li><a href="listings.html?college=kit">KIT Kolhapur</a></li>
+            <li><a href="owner-landing.html" aria-current="page">List your property</a></li>
+            <li><a href="auth.html?next=matches.html">Student Dashboard</a></li>
+            <li><a href="owner-dashboard.html">Owner Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <ul>
+            <li><a href="help.html">Help center</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms and verification</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="cs-footer-brand">
+        <a href="index.html" class="logo">
+          <svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 40V20a17 17 0 0 1 34 0v20H3Z" /><path d="M3 32l10-6 24 11M19 29l9-5 9 4M13 26a7 7 0 1 1 13-1M20 8v4m-9 0 2 3m14 0 2-3M7 21h3m20 0h3"/></svg>
+          <span><span>Campus</span><em>Stay</em></span>
+        </a>
+        <a href="index.html" class="back-home">← Back to home</a>
+      </div>
+      <div class="copyright-notice">
+        <p>© 2026 Campus Stay. All Rights Reserved.</p>
+        <p>The original source code, content, graphics, and other original materials on this website are protected by applicable copyright laws. Unauthorized copying, reproduction, or redistribution of protected materials is prohibited.</p>
+      </div>
     </div>
-  <section class="account-surface wizard-panel active"><h2>How owner verification works</h2>
-<p>Apply with a confirmed contact and a reference showing your authority to manage the accommodation. An administrator reviews your application before you can submit listings.</p>
-<h3>Can an authorized manager apply?</h3><p>Yes. Describe your relationship and provide a reference the reviewer can check. Please leave out identity documents.</p>
-<h3>When will students see my listing?</h3><p>After an administrator approves the completed listing. You can manage photos, availability and enquiries in your dashboard.</p>
-<a class="btn btn-primary" href="owner-application.html">Apply or check your status</a> <a href="help.html">Help and contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></section>
-</main>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js" integrity="sha384-iLddHTLokph6Omwoyid4XKxHaWa6w41BnoEj0q5oOrzmYPpHIKt1wyjReA7s//pP" crossorigin="anonymous"></script>
   <script src="js/runtime-config.js"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/cinematic/shell.js"></script>
   <script src="js/auth-guard.js"></script>
 </body>
 </html>
