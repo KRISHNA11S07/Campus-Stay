@@ -17,9 +17,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   ).join('');
 
   /* Hero search → geolocation → listings page */
-  document.getElementById('hero-search').addEventListener('submit', (e) => {
+  const search = document.getElementById('hero-search');
+  const input = document.getElementById('college-input');
+  // WebKit can consume Enter on a datalist without selecting or submitting.
+  // Give the native picker and implicit submit the first chance to handle it.
+  let pendingEnter = false;
+  input.addEventListener('keydown', (e) => {
+    pendingEnter = e.key === 'Enter' && !e.isComposing && !e.repeat && !e.defaultPrevented &&
+      !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && input.validity.valid;
+  });
+  const cancelEnter = () => { pendingEnter = false; };
+  input.addEventListener('input', cancelEnter);
+  input.addEventListener('blur', cancelEnter);
+  input.addEventListener('keyup', (e) => {
+    if (e.key !== 'Enter' || !pendingEnter) return;
+    cancelEnter();
+    if (!e.isComposing && !e.defaultPrevented) search.requestSubmit();
+  });
+
+  search.addEventListener('submit', (e) => {
+    cancelEnter();
     e.preventDefault();
-    const q = document.getElementById('college-input').value;
+    const q = input.value;
     const college = CS.findCollege(q);
     if (!college) {
       CS.toast('College not found — try one from the suggestions');

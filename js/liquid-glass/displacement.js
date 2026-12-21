@@ -178,7 +178,7 @@ const LiquidGlassDisplacement = (() => {
     ctx.restore();
 
     // Convert to data URI
-    if (canvas instanceof OffscreenCanvas) {
+    if (typeof OffscreenCanvas !== 'undefined' && canvas instanceof OffscreenCanvas) {
       // OffscreenCanvas doesn't support toDataURL — we convert via blob
       // But for synchronous usage we need regular canvas
       const tempCanvas = document.createElement('canvas');
