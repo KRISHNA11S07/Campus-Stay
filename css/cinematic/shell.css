@@ -222,8 +222,8 @@
   .mobile-menu {
     display: none;
     position: absolute;
-    inset: calc(100% + .35rem) max(var(--s3), env(safe-area-inset-right)) auto auto;
-    width: min(20rem, calc(100vw - 2 * var(--s3)));
+    inset: calc(100% + .35rem) 0 auto auto;
+    width: min(20rem, 100%);
     padding: .75rem;
     border-radius: var(--radius-card);
     border: 1px solid var(--line);
@@ -344,6 +344,11 @@
   }
   @media (max-width: 62rem) {
     .nav-links { display: none; }
+    .nav-actions .user-menu-wrap { position: static; }
+    .nav-actions .user-dropdown {
+      inset: calc(100% + .35rem) 0 auto auto;
+      width: min(17.5rem, 100%);
+    }
     .hamburger {
       display: inline-flex;
       flex-direction: column;
@@ -373,5 +378,14 @@
     .cs-footer .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cs-footer .footer-links > div:last-child { grid-column: 1 / -1; }
     .cs-footer .footer-links > div:last-child ul { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+  }
+  @media (max-width: 24rem) {
+    .navbar {
+      gap: .4rem;
+      width: min(var(--app-max), 100% - max(var(--s2), env(safe-area-inset-left)) - max(var(--s2), env(safe-area-inset-right)));
+    }
+    .logo { font-size: 1.32rem; }
+    .nav-actions { gap: .35rem; }
+    .nav-actions [data-auth-cta] { padding: .42rem .68rem; font-size: .8rem; }
   }
 }

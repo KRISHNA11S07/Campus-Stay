@@ -25,7 +25,7 @@
   document.addEventListener('pointerdown', dismiss);
   document.addEventListener('focusin', dismiss);
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || menu.querySelector('.user-dropdown.open')) return;
+    if (event.key !== 'Escape' || event.defaultPrevented || menu.querySelector('.user-dropdown.open')) return;
     if (menu.classList.contains('open')) {
       setOpen(false);
       trigger.focus();

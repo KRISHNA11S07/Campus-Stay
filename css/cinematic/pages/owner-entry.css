@@ -329,6 +329,8 @@
   .phone-prefix {
     display: inline-flex;
     align-items: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
     padding-inline: .8rem;
     border: 1px solid var(--line);
     border-right: 0;
@@ -337,7 +339,11 @@
     color: var(--secondary);
     font-size: .95rem;
   }
-  .auth-field--phone input { border-radius: 0 var(--radius-field) var(--radius-field) 0; }
+  .auth-field--phone input {
+    flex: 1 1 0%;
+    min-width: 0;
+    border-radius: 0 var(--radius-field) var(--radius-field) 0;
+  }
   .auth-field--password .pw-wrap { position: relative; }
   .auth-field--password input { padding-right: 4.5rem; }
   .password-toggle {

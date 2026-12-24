@@ -177,24 +177,76 @@ const CS = {
 
         const trigger = wrap.querySelector('.user-menu-trigger');
         const dropdown = wrap.querySelector('.user-dropdown');
-        const close = () => {
-          dropdown.classList.remove('open');
-          trigger.setAttribute('aria-expanded', 'false');
+        const menuItems = () => Array.from(dropdown.querySelectorAll('a, button')).filter((node) => !node.disabled);
+        const setOpen = (open, focusTarget = null) => {
+          dropdown.classList.toggle('open', open);
+          trigger.setAttribute('aria-expanded', String(open));
+          if (open && focusTarget) {
+            const items = menuItems();
+            if (focusTarget === 'last') items[items.length - 1]?.focus();
+            else items[0]?.focus();
+          }
         };
+        const closeAllDropdowns = (except = null) => {
+          document.querySelectorAll('.user-dropdown.open').forEach((menu) => {
+            if (menu === except) return;
+            menu.classList.remove('open');
+            menu.closest('.user-menu-wrap')?.querySelector('.user-menu-trigger')?.setAttribute('aria-expanded', 'false');
+          });
+        };
+        const close = () => setOpen(false);
         trigger.addEventListener('click', (event) => {
           event.stopPropagation();
           const next = !dropdown.classList.contains('open');
-          document.querySelectorAll('.user-dropdown.open').forEach((menu) => menu.classList.remove('open'));
-          dropdown.classList.toggle('open', next);
-          trigger.setAttribute('aria-expanded', String(next));
-          if (next) dropdown.querySelector('a, button')?.focus();
+          closeAllDropdowns(dropdown);
+          setOpen(next, next ? 'first' : null);
+        });
+        trigger.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            closeAllDropdowns(dropdown);
+            setOpen(true, event.key === 'ArrowUp' ? 'last' : 'first');
+          }
+        });
+        dropdown.addEventListener('keydown', (event) => {
+          const items = menuItems();
+          if (!items.length) return;
+          const idx = items.indexOf(document.activeElement);
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            items[(idx + 1) % items.length].focus();
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            items[(idx - 1 + items.length) % items.length].focus();
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            items[0].focus();
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            items[items.length - 1].focus();
+          } else if (event.key === 'Tab' && event.shiftKey && idx === 0) {
+            close();
+          }
         });
         dropdown.addEventListener('click', (event) => {
           if (event.target.closest('a')) close();
         });
-        document.addEventListener('click', (event) => { if (!wrap.contains(event.target)) close(); });
+        document.addEventListener('click', (event) => {
+          if (!wrap.isConnected) return;
+          if (!wrap.contains(event.target)) close();
+        });
+        document.addEventListener('focusin', (event) => {
+          if (!wrap.isConnected) return;
+          if (dropdown.classList.contains('open') && !wrap.contains(event.target)) close();
+        });
         document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && dropdown.classList.contains('open')) { close(); trigger.focus(); }
+          if (!wrap.isConnected) return;
+          if (event.key === 'Escape' && dropdown.classList.contains('open')) {
+            event.preventDefault();
+            event.stopPropagation();
+            close();
+            trigger.focus();
+          }
         });
         wrap.querySelector('[data-logout]').addEventListener('click', async () => {
           try { if (typeof signOut === 'function') await signOut(); } catch { CS.toast('Sign out failed. Please try again.'); return; }
